@@ -82,6 +82,18 @@ python scripts/validation/ring_gap.py
 
 The [ring benchmark documentation](scripts/validation/README.md) gives the field-data provenance, use restrictions, vehicle initialization, speed estimator, calibration grid and held-out trial. The original human recordings are fetched from their authors and stay outside version control. Only aggregate human measurements are redistributed. The separate [space–time plot](paper/ring.png) shows simulated trajectories.
 
+## Crash frequency and conflict surrogates
+
+The [safety protocol](SAFETY_PROTOCOL.md) defines modeled collision events per million vehicle-km and thresholded rear-end time-to-collision episodes per 1,000 eligible following hours. It separates these virtual outcomes from independently observed, all-hours injury crashes in Luxembourg canton and geocoded fatal cases inside Luxembourg city. The [field comparison](results/safety/README.md) includes the hourly denominator, exact Poisson intervals and a two-year forecast check. Neither the official records nor the simulations alone estimate how a gap policy changes real crashes.
+
+```sh
+python scripts/analyze_safety.py --self-test
+python scripts/analyze_safety.py --study krauss
+python scripts/analyze_safety.py --study idm
+```
+
+See [the external freeway replay protocol](scripts/validation/ngsim-protocol.md), [the EIDM comparison](scripts/validation/eidm-protocol.md), and [the independent government traffic counters](scripts/validation/PCH.md) for additional behavioral and geographic checks.
+
 ## Where to find the evidence
 
 | Files | Meaning |
