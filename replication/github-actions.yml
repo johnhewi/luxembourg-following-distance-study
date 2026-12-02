@@ -23,6 +23,8 @@ jobs:
           python-version: '3.12'
       - name: Check the published tables
         run: |
+          python scripts/verify_primary.py
+          python scripts/analyze_safety.py --self-test
           python scripts/analyze.py --study krauss --check
           python scripts/verify_pulse.py
           python scripts/verify_waves.py

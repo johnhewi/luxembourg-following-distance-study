@@ -86,15 +86,17 @@ def primary_results(rows, pairs):
     return abstract, "\n".join(body)
 
 
-def demand_results(rows, responses, peaks):
+def demand_results(rows, responses, peaks, runs):
     response = {(float(r["load"]), float(r["tau"])): float(r["arrived"]) for r in responses}
     scheduled = {float(r["load"]): float(r["scheduled"]) for r in rows}
-    if set(scheduled) != {0.5, 0.75, 1, 1.25}:
-        raise ValueError("The demand sweep is incomplete")
+    queues = {
+        float(r["load"]): float(r["waiting_end"]) for r in runs
+        if int(r["seed"]) == 11 and float(r["tau"]) == 1
+    }
+    if set(scheduled) != {0.5, 0.75, 1} or set(queues) != set(scheduled):
+        raise ValueError("Unexpected completed demand levels")
     body = [
-        '<div class="page"></div>',
-        "",
-        "### How throughput changes with offered demand",
+        "### Completed demand comparisons",
         "",
         "Each comparison in this table uses the same simulation seed (11). The "
         "first column gives the private-vehicle demand multiplier and the resulting "
@@ -106,6 +108,7 @@ def demand_results(rows, responses, peaks):
     for load in sorted(scheduled):
         values = " | ".join(f"{response[load, tau]:,.0f}" for tau in TAUS)
         body.append(f"| {load:.2f}× ({scheduled[load]:,.0f}) | {values} |")
+    queue_sizes = ", ".join(f"{queues[load]:,.0f}" for load in sorted(queues))
     peak_values = [
         f'{float(r["mean_arrivals_per_hour"]):,.0f} trips at {float(r["load"]):g}× demand '
         f'for the {float(r["tau"]):.1f} s target'
@@ -114,16 +117,14 @@ def demand_results(rows, responses, peaks):
     body.extend([
         "",
         "The highest hourly completion counts observed for each preference were "
-        + ", ".join(peak_values) + ". Counts include vehicles that entered before 08:00. "
+        + ", ".join(peak_values) + f". At 1.0 s the numbers waiting to enter at 09:00 "
+        f"were {queue_sizes}, in order of increasing load. "
+        "Counts of completed trips include vehicles that entered before 08:00. "
         "Changing demand during warm-up also changes the queue inherited at 08:00. "
-        "A four-point load sweep on one synthetic morning does not identify a maximum "
-        "sustainable flow.",
-        "",
-        "![Trip completions and vehicle-kilometres across the four demand levels](throughput.png)",
-        "",
-        '<p class="caption"><b>Figure 4.</b> Rush-hour trips and distance driven at '
-        'each tested demand. Every point uses seed 11. Connecting lines guide the eye '
-        'between the simulated loads.</p>',
+        "The study stopped after the field-volume comparison. Three 1.25× demand runs and "
+        "a separate exploratory 0.5 s preferred-gap run ended before completing the hour. "
+        "The highest observed count among the three completed loads estimates throughput "
+        "over this limited set of scenarios. Sustainable city capacity remains unresolved.",
     ])
     return "\n".join(body)
 
@@ -134,10 +135,10 @@ def main():
     peaks = read("observed_peaks.csv")
     maxima = {float(r["tau"]): float(r["mean_arrivals_per_hour"]) for r in peaks}
     abstract += (
-        " Across four tested demand levels at a common seed, the highest observed hourly "
+        " Across three completed demand levels at a common seed, the highest observed hourly "
         f"trip counts were {maxima[1.0]:,.0f} at 1.0 s and {maxima[2.0]:,.0f} at 2.0 s."
     )
-    demand = demand_results(rows, read("load_response.csv"), peaks)
+    demand = demand_results(rows, read("load_response.csv"), peaks, read("runs.csv"))
     manuscript = replace_region(PAPER.read_text(), "abstract", abstract)
     manuscript = replace_region(manuscript, "results", "\n\n" + primary + "\n\n" + demand + "\n\n")
     PAPER.write_text(manuscript)

@@ -4,7 +4,7 @@
 
 ## Abstract
 
-A driver who leaves extra room can absorb a slowdown before it reaches the next car. The extra room also reduces the number of vehicles that can occupy a moving lane. We tested these competing effects in Eclipse SUMO using a Luxembourg demand schedule with 25,510 peak-hour departures, and examined the driver model separately on an uninterrupted lane and a closed circuit. In a 22-car circuit at fixed density, increasing the target time gap from 1.0 to 1.5 s reduced the vehicle-time spent nearly stopped from 48.7% to 21.6%, with nearly identical mean circulation. A 2.0 s target eliminated near-stops in the measurement window but reduced circulation by 21%. The model produced upstream-moving jams and amplified an imposed periodic disturbance. It overstated how long real drivers spent near a stop in two recorded circuit trials. <!-- city-abstract-start -->At original city demand, the 10 Hz model averaged 11,461 destination completions at 1.0 s and 10,051 at 2.0 s (-12.3%, three paired seeds). Network distance driven changed by -9.5%. The load sensitivity is in progress.<!-- city-abstract-end --> At two Luxembourg counters, the 1.0 s model carried 67–71% fewer vehicles than the comparable observed morning medians.
+A driver who leaves extra room can absorb a slowdown before it reaches the next car. The extra room also reduces the number of vehicles that can occupy a moving lane. We tested these competing effects in Eclipse SUMO using a Luxembourg demand schedule with 25,510 peak-hour departures, and examined the driver model separately on an uninterrupted lane and a closed circuit. In a 22-car circuit at fixed density, increasing the target time gap from 1.0 to 1.5 s reduced the vehicle-time spent nearly stopped from 48.7% to 21.6%, with nearly identical mean circulation. A 2.0 s target eliminated near-stops in the measurement window but reduced circulation by 21%. The model produced upstream-moving jams and amplified an imposed periodic disturbance. It overstated how long real drivers spent near a stop in two recorded circuit trials. <!-- city-abstract-start -->At original city demand, the 10 Hz model averaged 11,461 destination completions at 1.0 s and 10,051 at 2.0 s (-12.3%, three paired seeds). Network distance driven changed by -9.5%. Across three completed demand levels at a common seed, the highest observed hourly trip counts were 13,644 at 1.0 s and 11,393 at 2.0 s.<!-- city-abstract-end --> At two Luxembourg counters, the 1.0 s model carried 67–71% fewer vehicles than the comparable observed morning medians.
 
 ## Two predictions
 
@@ -119,15 +119,17 @@ At 2.0 s the city completed 1,410 fewer trips per hour than at 1.0 s (-12.3%). T
 
 The busy motorway merge averaged 1,488 and 1,227 downstream crossings at 1.0 and 2.0 s. The monitored signal approach averaged 68 and 290. Vehicles can enter the network directly at the upstream end of that approach, so both entry delays and downstream service affect its count.
 
-### Matched demand probes in progress
+### Completed demand comparisons
 
-Each row below is a completed full rush hour at seed 11. Each column uses the same routes and travel demand at that load. The higher-load runs are still underway.
+Each comparison in this table uses the same simulation seed (11). The first column gives the private-vehicle demand multiplier and the resulting total departures scheduled from 08:00 to 09:00, including buses.
 
-| Car demand (scheduled cars and buses) | Trips at 1.0 s | Trips at 1.5 s | Trips at 2.0 s |
+| Offered load (scheduled vehicles) | Trips at 1.0 s | Trips at 1.5 s | Trips at 2.0 s |
 | --- | ---: | ---: | ---: |
 | 0.50× (12,779) | 12,261 | 11,397 | 10,970 |
 | 0.75× (19,177) | 13,644 | 12,015 | 11,393 |
 | 1.00× (25,510) | 11,315 | 9,424 | 9,638 |
+
+The highest hourly completion counts observed for each preference were 13,644 trips at 0.75× demand for the 1.0 s target, 12,015 trips at 0.75× demand for the 1.5 s target, 11,393 trips at 0.75× demand for the 2.0 s target. At 1.0 s the numbers waiting to enter at 09:00 were 947, 3,589, 10,373, in order of increasing load. Counts of completed trips include vehicles that entered before 08:00. Changing demand during warm-up also changes the queue inherited at 08:00. The study stopped after the field-volume comparison. Three 1.25× demand runs and a separate exploratory 0.5 s preferred-gap run ended before completing the hour. The highest observed count among the three completed loads estimates throughput over this limited set of scenarios. Sustainable city capacity remains unresolved.
 
 <!-- city-results-end -->
 
@@ -162,6 +164,8 @@ Calendar exposure measures how often events were recorded. Traffic volume, repor
 <div class="page"></div>
 
 ## Interpretation
+
+We stopped the experiment after the comparison with government traffic counters showed large discrepancies in absolute flows. Fifteen of the 18 planned high-resolution city runs completed. The exploratory very-short-gap run also ended early. The completed runs measure what this configuration does. The real-world capacity question remains open.
 
 The circuit demonstrates a causal effect *inside the model*. With the same cars occupying the same road, a larger preferred gap reduced severe stops. Whether this raises capacity depends on what was constraining traffic beforehand. A queue with repeated severe braking may recover flow as oscillations diminish. A saturated signal can discharge fewer cars if headways at the stop line grow. A short gap observed at a ramp can result from a merge, so data showing short gaps next to a wave cannot by themselves establish the direction of causation. Recent field work at consecutive freeway merges and mixed-vehicle platoon experiments reinforces the need to measure local discharge, amplification and throughput separately. [Chen et al., 2025](https://doi.org/10.1016/j.physa.2025.130961) · [Zheng et al., 2025](https://doi.org/10.1287/trsc.2023.0377) · [Karabulut et al., 2023](https://doi.org/10.31127/tuje.1020765)
 
