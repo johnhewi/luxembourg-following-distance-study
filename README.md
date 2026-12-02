@@ -85,7 +85,7 @@ The [ring benchmark documentation](scripts/validation/README.md) gives the field
 
 ## Crash frequency and conflict surrogates
 
-The [safety protocol](SAFETY_PROTOCOL.md) defines modeled collision events per million vehicle-km and thresholded rear-end time-to-collision episodes per 1,000 eligible following hours. It separates these virtual outcomes from independently observed, all-hours injury crashes in Luxembourg canton and geocoded fatal cases inside Luxembourg city. The [field comparison](results/safety/README.md) includes the hourly denominator, exact Poisson intervals and a two-year forecast check. Neither the official records nor the simulations alone estimate how a gap policy changes real crashes.
+The [safety protocol](SAFETY_PROTOCOL.md) defines modeled collision events per million vehicle-km and thresholded rear-end time-to-collision episodes per 1,000 eligible following hours. It separates these virtual outcomes from independently observed, all-hours injury crashes in Luxembourg canton and geocoded fatal cases inside Luxembourg city. At original simulated demand the three targets gave 58, 5 and 2 sustained encounters at TTC ≤1.5 s in 5.30, 4.80 and 5.00 eligible following hours, and 0, 1 and 1 citywide collision notifications. [Counts and denominators](results/highres/safety/cells.csv). The [field comparison](results/safety/README.md) includes the hourly denominator, exact Poisson intervals and a two-year forecast check. Neither the official records nor the simulations alone estimate how a gap policy changes real crashes.
 
 ```sh
 python scripts/analyze_safety.py --self-test
