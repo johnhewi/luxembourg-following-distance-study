@@ -58,6 +58,13 @@ def primary_results(rows, pairs):
     for tau in TAUS:
         values = " | ".join(f"{float(cells[tau][m]):,.0f}" for m in metrics)
         body.append(f"| {tau:.1f} s | {values} |")
+    intermediate = sorted(
+        (int(r["seed"]), float(r["difference"])) for r in pairs
+        if float(r["load"]) == 1 and float(r["tau"]) == 1.5 and r["outcome"] == "arrived"
+    )
+    if [seed for seed, _ in intermediate] != sorted(differences):
+        raise ValueError("Incomplete intermediate-gap pairs")
+    middle_by_seed = ", ".join(f"{value:+,.0f}" for _, value in intermediate)
     direction = "more" if delta >= 0 else "fewer"
     by_seed = ", ".join(f"{differences[s]:+,.0f}" for s in sorted(differences))
     body.extend([
@@ -65,7 +72,9 @@ def primary_results(rows, pairs):
         f"At 2.0 s the city completed {abs(delta):,.0f} {direction} trips per hour than "
         f"at 1.0 s ({pct:+.1f}%). The paired changes for seeds 11, 22 and 33 were "
         f"{by_seed} trips. Distance driven changed by {km_pct:+.1f}%, counting trips "
-        "still underway when measurement ended.",
+        "still underway when measurement ended. For the smaller change from 1.0 to 1.5 s, "
+        f"the three paired trip-count changes were {middle_by_seed}. Three seeds show "
+        "the size and variation of these model effects under one demand schedule.",
         "",
         f'The busy motorway merge averaged {float(base["motorway_merge_left"]):,.0f} and '
         f'{float(long["motorway_merge_left"]):,.0f} downstream crossings at 1.0 and 2.0 s. '

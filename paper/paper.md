@@ -115,11 +115,18 @@ The table gives the three-seed means at the original demand of 25,510 scheduled 
 | 1.5 s | 10,589 | 110,794 | 8,964 | 16,517 | 11,038 |
 | 2.0 s | 10,051 | 107,681 | 9,109 | 17,016 | 11,659 |
 
-At 2.0 s the city completed 1,410 fewer trips per hour than at 1.0 s (-12.3%). The paired changes for seeds 11, 22 and 33 were -1,677, -1,245, -1,308 trips. Distance driven changed by -9.5%, counting trips still underway when measurement ended.
+At 2.0 s the city completed 1,410 fewer trips per hour than at 1.0 s (-12.3%). The paired changes for seeds 11, 22 and 33 were -1,677, -1,245, -1,308 trips. Distance driven changed by -9.5%, counting trips still underway when measurement ended. For the smaller change from 1.0 to 1.5 s, the three paired trip-count changes were -1,891, +376, -1,101. Three seeds show the size and variation of these model effects under one demand schedule.
 
 The busy motorway merge averaged 1,488 and 1,227 downstream crossings at 1.0 and 2.0 s. The monitored signal approach averaged 68 and 290. Vehicles can enter the network directly at the upstream end of that approach, so both entry delays and downstream service affect its count.
 
-The matched demand probes are in progress.
+### Matched demand probes in progress
+
+Each row below is a completed full rush hour at seed 11. Each column uses the same routes and travel demand at that load. The higher-load runs are still underway.
+
+| Car demand (scheduled cars and buses) | Trips at 1.0 s | Trips at 1.5 s | Trips at 2.0 s |
+| --- | ---: | ---: | ---: |
+| 0.50× (12,779) | 12,261 | 11,397 | 10,970 |
+| 1.00× (25,510) | 11,315 | 9,424 | 9,638 |
 
 <!-- city-results-end -->
 
