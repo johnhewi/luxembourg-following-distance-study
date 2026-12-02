@@ -1,0 +1,14 @@
+[
+  {
+    "target_tau": 1,
+    "peak_arrivals": 21937,
+    "occupied_bins": 9826,
+    "vehicle_samples": 72520
+  },
+  {
+    "target_tau": 2,
+    "peak_arrivals": 16923,
+    "occupied_bins": 9961,
+    "vehicle_samples": 196985
+  }
+]

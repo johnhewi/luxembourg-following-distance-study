@@ -93,6 +93,15 @@ The [ring benchmark documentation](scripts/validation/README.md) gives the field
 
 To regenerate the figures, run `scripts/analyze.py`, `scripts/plot_network.py`, `scripts/plot_pulse.py`, `scripts/plot_wave.py`, and `scripts/validation/plot_ring.py` with Python. The PDF renderer uses Python-Markdown 3.5.2, WeasyPrint 61.1, pydyf 0.9.0, system Pango libraries and the Liberation Serif and DejaVu Sans fonts. Run `python scripts/render_paper.py` for the paper and add `--review` for the literature review.
 
+## Supplemental motorway replay
+
+The initial 0.5 s model also has a spatial audit at the prespecified motorway merge. Its two replayed cases match the citywide destination counts of the corresponding production cases. Only the three connected mainline edges around this merge contribute to the map. FCD speed observations every two seconds are pooled into ten-second by 100-metre cells across all lanes, with empty cells left blank. In the 2.0 s case a queue front moved upstream toward the merge late in the hour. A queue front can arise from downstream spillback and does not by itself establish driver-to-driver amplification. [Motorway space–time plot](paper/corridor.png)
+
+```sh
+python scripts/corridor.py --jobs 2
+python scripts/plot_corridor.py
+```
+
 ## Sources
 
 The city network, fixed DUE routes, bus service and signal programs come from the [pinned LuST revision](https://github.com/lcodeca/LuSTScenario/tree/5edb7ecb9ad196c39172b6eb95d19ed789f4b1a6). LuST is available under its [original MIT license](inputs/LuST-LICENSE.md). The map derives from its road network. The [LuST authors’ evaluation](https://orbilu.uni.lu/handle/10993/28678), [SUMO model documentation](https://sumo.dlr.de/docs/Car-Following-Models.html) and [field data source](https://mathematical-society-of-traffic-flow.github.io/) document the underlying tools and observations.
