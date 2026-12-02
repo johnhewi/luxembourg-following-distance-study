@@ -102,23 +102,23 @@ def write_csv(path, rows):
     temp.replace(path)
 
 
-def reduce_run(raw, dest, begin, scheduled, gates):
+def reduce_run(raw, dest, begin, scheduled, gates, step_length=STEP, end=END, network_monitor=True):
     stats = ET.parse(raw / 'stats.xml').getroot()
-    assert float(stats.find('performance').get('end')) == END
+    assert float(stats.find('performance').get('end')) == end
     summaries = defaultdict(list)
     for _, step in ET.iterparse(raw / 'summary.xml'):
         if step.tag == 'step':
             summaries[int(float(step.get('time')) // PERIOD) * PERIOD].append(step.attrib.copy())
             step.clear()
     network = {int(float(interval.get('begin'))): interval.find('edge')
-               for interval in ET.parse(raw / 'production.xml').getroot().findall('interval')}
+               for interval in ET.parse(raw / 'production.xml').getroot().findall('interval')} if network_monitor else {}
     counters = ('arrived', 'inserted', 'ended', 'collisions', 'teleports')
     previous = dict.fromkeys((*counters, 'running', 'waiting'), 0)
     rows = []
-    for start in range(begin, END, PERIOD):
+    for start in range(begin, end, PERIOD):
         steps = summaries[start]
         last = {key: int(steps[-1][key]) for key in previous}
-        assert len(steps) == PERIOD / STEP
+        assert len(steps) == round(PERIOD / step_length)
         row = {'begin': start, 'end': start + PERIOD,
                'scheduled': scheduled.get(start, 0)}
         for name in counters:
@@ -134,9 +134,10 @@ def reduce_run(raw, dest, begin, scheduled, gates):
             max(0, float(s['meanSpeed'])) * (int(s['running']) - int(s['stopped']))
             for s in steps
         )
-        row['vehicle_km'] = round(speed_sum * STEP / 1000, 6)
-        edge = network[start]
-        row['edge_vehicle_km'] = round(float(edge.get('sampledSeconds')) * float(edge.get('speed', 0)) / 1000, 6)
+        row['vehicle_km'] = round(speed_sum * step_length / 1000, 6)
+        if network_monitor:
+            edge = network[start]
+            row['edge_vehicle_km'] = round(float(edge.get('sampledSeconds')) * float(edge.get('speed', 0)) / 1000, 6)
         assert row['scheduled'] == row['inserted'] + last['waiting'] - previous['waiting'], (start, row)
         assert last['running'] == previous['running'] + row['inserted'] - row['ended'], (start, row)
         rows.append(row)
