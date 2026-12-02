@@ -1,0 +1,11 @@
+year,canton_injury_crashes,canton_fatal_crashes,statec_national_fatal,aet_national_retained,aet_commune_fatal,aet_commune_weekday_08_09,weekday_hours
+2015,245,5,33,,,,
+2016,247,1,29,,,,
+2017,260,5,24,,,,
+2018,218,5,31,28,2,0,261
+2019,264,1,22,21,1,0,261
+2020,180,2,24,21,0,0,262
+2021,176,3,21,21,0,0,261
+2022,231,5,35,35,1,0,260
+2023,237,5,24,24,2,0,260
+2024,249,3,18,18,1,0,262

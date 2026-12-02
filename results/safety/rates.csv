@@ -1,0 +1,4 @@
+endpoint,period,events,exposure,unit,observed_rate,lo95,hi95
+Canton injury crashes,2015–2024,2307,10,calendar year,230.7,221.38112031075661,240.31034453172407
+AET-retained fatal crashes in commune,2018–2024,7,7,calendar year,1.0,0.4020518645028372,2.0603821945289114
+"AET-retained fatal crashes in commune, Mon–Fri 08–09",2018–2024,0,1827,weekday 08–09 hour,0.0,0.0,0.002019091107889401

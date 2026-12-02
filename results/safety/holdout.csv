@@ -1,0 +1,3 @@
+train,year,annual_prediction,observed,absolute_error
+2015–2022,2023,227.625,237,9.375
+2015–2022,2024,227.625,249,21.375
