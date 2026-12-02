@@ -85,6 +85,23 @@ def encode_csv(rows):
     return result.getvalue()
 
 
+def completed_design(study):
+    planned = json.loads((ROOT / "config/city_design.json").read_text())[study]
+    planned_cases = {(float(load), tau, seed) for load, seeds in planned.items()
+                     for tau in TAUS for seed in seeds}
+    archived = [(float(r["load"]), float(r["tau"]), int(r["seed"]))
+                for r in read_csv(ROOT / "config/city_completed.csv") if r["study"] == study]
+    cases = set(archived)
+    require(cases and len(cases) == len(archived), "empty or duplicate completed run manifest")
+    require(cases <= planned_cases, "completed run manifest contains an unplanned case")
+    groups = defaultdict(set)
+    for load, _, seed in cases:
+        groups[load].add(seed)
+    require(cases == {(load, tau, seed) for load, seeds in groups.items()
+                      for tau in TAUS for seed in seeds}, "incomplete matched time-gap group")
+    return {load: sorted(seeds) for load, seeds in groups.items()}
+
+
 def aggregate(runs_dir, design, *, only_load=None):
     runs, time_bins = {}, defaultdict(list)
     pattern = "load*_tau*_seed*" if only_load is None else f"load{only_load:g}_tau*_seed*"
@@ -213,10 +230,10 @@ def main():
     parser.add_argument("--no-figure", action="store_true",
                         help="skip chart generation; only standard-library Python is then required")
     args = parser.parse_args()
-    design = json.loads((ROOT / "config/city_design.json").read_text())[args.study]
+    design = completed_design(args.study)
     base = ROOT / ("results/highres" if args.study == "idm" else "results")
     args.output = args.output or base / "derived"
-    tables = aggregate(args.runs or base/"runs", {float(k):v for k,v in design.items()})
+    tables = aggregate(args.runs or base/"runs", design)
     if not args.check:
         args.output.mkdir(parents=True, exist_ok=True)
     for name, rows in tables.items():
