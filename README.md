@@ -4,7 +4,9 @@ This experiment changes private drivers’ preferred time gaps on the full Luxem
 
 **Read the [paper (PDF)](paper/paper.pdf), [paper source](paper/paper.md), [literature review](literature/REVIEW.pdf), and [bibliography](literature/references.bib).** The [original protocol](PROTOCOL.md), [higher-resolution design](HIGH_RESOLUTION_DESIGN.md), and [wave protocol](WAVE_PROTOCOL.md) document how the study evolved. The 10 Hz Intelligent Driver Model (IDM) is the primary city model. The three completed 0.5 s Krauß cases are an initial comparator.
 
-**Full-hour result at original demand.** At original city demand, the 10 Hz model averaged 11,461 destination completions at 1.0 s and 10,051 at 2.0 s (-12.3%, three paired seeds). Network distance driven changed by -9.5%. On a fixed-density circuit, moving from 1.0 to 1.5 seconds roughly halved near-stop time at almost identical circulation. At half the source private traffic demand, 12,779 peak-hour departures were scheduled. In seed 11 the respective gap settings completed 12,261, 11,397 and 10,970 trips, more completions at each setting than at the full source demand for that seed. The 0.75× demand case scheduled 19,177 departures and yielded 13,644, 12,015 and 11,393 completions, respectively. It currently has the most completions of the three measured loads at every target. The 1.25× demand cases are running. [City run records](results/highres/runs) · [Earlier 45-minute observation](results/highres/interim.md)
+**Full-hour result at original demand.** At original city demand, the 10 Hz model averaged 11,461 destination completions at 1.0 s and 10,051 at 2.0 s (-12.3%, three paired seeds). Network distance driven changed by -9.5%. On a fixed-density circuit, moving from 1.0 to 1.5 seconds roughly halved near-stop time at almost identical circulation. At half the source private traffic demand, 12,779 peak-hour departures were scheduled. In seed 11 the respective gap settings completed 12,261, 11,397 and 10,970 trips, more completions at each setting than at the full source demand for that seed. The 0.75× demand case scheduled 19,177 departures and yielded 13,644, 12,015 and 11,393 completions, respectively. At every target, 0.75× had the most completions among the three measured loads. [City run records](results/highres/runs) · [Earlier 45-minute observation](results/highres/interim.md)
+
+**Why the city experiment stopped.** At two independent Luxembourg road counters, the 1.0 s baseline underestimated observed peak-hour volumes by 67–71%. We stopped further city simulations after this mismatch. Of 18 planned 10 Hz city runs, 15 completed. The three 1.25× demand runs and a separate exploratory run with a 0.5 s preferred gap were interrupted. The archive covers nine original-demand runs and six lighter-demand runs. Their results describe this model and demand schedule. [Completed cases](config/city_completed.csv) · [Field comparison](results/validation/pch/comparison.csv)
 
 ## Check the published measurements
 
@@ -13,13 +15,12 @@ From the repository root with Python 3.10 or later, run the commands below. They
 ```sh
 python3 scripts/verify_primary.py
 python3 scripts/analyze.py --study krauss --check
-# Verify the complete demand sweep after its tables are available.
 python3 scripts/analyze.py --study idm --check
 python3 scripts/verify_pulse.py
 python3 scripts/verify_waves.py
 ```
 
-For an independent city replay, the analyzer accepts `--runs` pointing to an alternate tree. Every bin must reconcile scheduled demand with insertions and entry queues, and insertions with trip endings and running vehicles. The check verifies the full case manifest, time coverage, matched demand, two gate IDs and all derived CSVs. Source observations are retained at the resolution needed for each comparison. The full-city summary is aggregated from every simulation step. A fixed panel of 54 preselected driver IDs supplies individual 10 Hz leader/follower traces.
+For an independent city replay, the analyzer accepts `--runs` pointing to an alternate tree. Every bin must reconcile scheduled demand with insertions and entry queues, and insertions with trip endings and running vehicles. The check verifies the completed-case manifest, time coverage, matched demand, two gate IDs and all derived city CSVs. Source observations are retained at the resolution needed for each comparison. The full-city summary is aggregated from every simulation step. A fixed panel of 54 preselected driver IDs supplies individual 10 Hz leader/follower traces.
 
 An [optional GitHub Actions template](replication/github-actions.yml) performs the same table checks and supports a manual simulation replay. A repository maintainer can enable it by copying it to the workflows directory.
 
@@ -48,16 +49,15 @@ python scripts/verify_replay.py results/highres/runs/load1_tau1_seed11 work/repl
 
 A fresh run with independently downloaded inputs and a new SUMO 1.24.0 wheel reproduced all 72,000 state rows, 24 five-minute bins, gate observations, and 364,188 probe records for this case. [Independent replay record and checksums](replication/cold-replay.md).
 
-To repeat the full high-resolution experiment, run both commands from the same checkout. They cover nine runs at the source demand and nine single-seed demand probes, including the exploratory 0.50× load. The original demand provides the replicated estimate. The throughput-versus-load curve uses the one seed common to all loads. Choose a worker count that fits the machine. Each SUMO instance is single-threaded and the complete sweep can take several hours on a laptop.
+To reproduce the 15 archived 10 Hz city runs, use the two simulation commands below. They cover all three preferred gaps at the original demand with seeds 11, 22 and 33, plus all three gaps at 0.50× and 0.75× demand with seed 11. The throughput-versus-load comparison uses seed 11 throughout. Choose a worker count that fits the machine. Each SUMO instance is single-threaded.
 
 ```sh
 python scripts/run_idm_city.py --loads 1 --seeds 11 22 33 --jobs 6 --output work/replay
-python scripts/run_idm_city.py --loads 0.5 0.75 1.25 --seeds 11 --jobs 6 --output work/replay
+python scripts/run_idm_city.py --loads 0.5 0.75 --seeds 11 --jobs 6 --output work/replay
 python scripts/analyze.py --study idm --runs work/replay --check
-python scripts/analyze_panel.py --runs work/replay --output work/replayed-panel
 ```
 
-This command reproduces all three completed initial-model cases:
+The following commands reproduce the three completed initial Krauß cases.
 
 ```sh
 python scripts/run_experiment.py --loads 1 --seeds 11 --jobs 3 --output work/replay-krauss
@@ -92,8 +92,16 @@ The [safety protocol](SAFETY_PROTOCOL.md) defines modeled collision events per m
 ```sh
 python scripts/analyze_safety.py --self-test
 python scripts/analyze_safety.py --study krauss
-python scripts/analyze_safety.py --study idm
+# Use the nine original-demand cases for the published IDM panel and safety tables.
+mkdir -p work/original-demand
+for run in "$PWD"/results/highres/runs/load1_tau*_seed*; do
+  ln -sfn "$run" work/original-demand/
+done
+python scripts/analyze_panel.py --runs work/original-demand --output work/replayed-panel
+python scripts/analyze_safety.py --study idm --runs work/original-demand --output work/replayed-safety
 ```
+
+The panel and safety commands read the archived original-demand runs. To check independently replayed runs, use `"$PWD"/work/replay/load1_tau*_seed*` in the loop. Compare the resulting CSVs with `results/highres/panel/` and `results/highres/safety/`.
 
 See [the external freeway replay protocol](scripts/validation/ngsim-protocol.md), [the EIDM comparison](scripts/validation/eidm-protocol.md), and [the independent government traffic counters](scripts/validation/PCH.md) for additional behavioral and geographic checks.
 
@@ -103,7 +111,7 @@ See [the external freeway replay protocol](scripts/validation/ngsim-protocol.md)
 | --- | --- |
 | `results/highres/runs/*/{bins.csv,gates.csv,metadata.json}` | High-resolution city observations and whole-run diagnostics. Bin labels are seconds after midnight. Gates count all lanes. Trips and buses each count once per destination arrival. |
 | `results/highres/derived/` | One row per run, seed means, paired contrasts, time profiles, common-seed load response and highest measured throughput across the grid. |
-| `results/highres/panel/` | Realized following time gaps and braking among preselected private trips. Probe coverage varies with traffic, entry delay, leader visibility and the end time. |
+| `results/highres/panel/`, `results/highres/safety/` | Following gaps, braking, collision notifications and TTC episodes for the nine original-demand IDM runs. Probe coverage varies with traffic, entry delay, leader visibility and the end time. |
 | `results/runs/`, `results/derived/` | Same city outcomes for the initial Krauß comparison. Its supplementary edge-based distance estimate may count a vehicle overlapping two reporting edges. Primary vehicle-km integrates citywide motion once per timestep. |
 | `results/pulse/`, `results/pulse_idm/`, `results/waves/` | Paired leader/control speed traces, follower-rank responses and diagnostics on an uninterrupted lane. |
 | `results/validation/` | Measured human and simulated ring statistics, all 35 training-grid candidates, held-out evaluation and the fixed-density gap intervention. |
