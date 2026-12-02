@@ -1,0 +1,33 @@
+{
+  "load": 1,
+  "tau": 2,
+  "seed": 11,
+  "begin": 25200,
+  "end": 32400,
+  "peak": 28800,
+  "version": "Eclipse SUMO sumo Version 1.24.0",
+  "peak_private_groups": {
+    "2": 8562,
+    "1": 8386,
+    "0": 8434
+  },
+  "diagnostics": {
+    "vehicles": {
+      "loaded": "49666",
+      "inserted": "44475",
+      "running": "11767",
+      "waiting": "5191"
+    },
+    "teleports": {
+      "total": "0",
+      "jam": "0",
+      "yield": "0",
+      "wrongLane": "0"
+    },
+    "safety": {
+      "collisions": "1",
+      "emergencyStops": "0",
+      "emergencyBraking": "501"
+    }
+  }
+}

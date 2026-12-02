@@ -13,8 +13,6 @@ from statistics import mean
 ROOT = Path(__file__).resolve().parents[1]
 START, PEAK, END, BIN = 25200, 28800, 32400, 300
 TAUS = (1.0, 1.5, 2.0)
-SEEDS = (11, 22, 33)
-MAIN_LOADS = {1.0, 1.5, 2.0}
 GATES = ("motorway_merge", "signal_approach")
 MEASURES = (
     "arrived", "vehicle_km", "scheduled", "inserted", "running_start", "running_end",
@@ -87,7 +85,7 @@ def encode_csv(rows):
     return result.getvalue()
 
 
-def aggregate(runs_dir):
+def aggregate(runs_dir, design):
     runs, time_bins = {}, defaultdict(list)
     for directory in sorted(runs_dir.glob("load*_tau*_seed*")):
         info = json.loads((directory / "metadata.json").read_text())
@@ -108,17 +106,27 @@ def aggregate(runs_dir):
         for b in bins:
             time_bins[load, tau, int(b["begin"])].append(b)
 
-    loads = sorted({k[0] for k in runs})
-    require(MAIN_LOADS <= set(loads), "missing primary demand level")
-    expected = set(itertools.product(loads, TAUS, SEEDS))
+    loads = sorted(design)
+    expected = {(load, tau, seed) for load in loads for tau in TAUS for seed in design[load]}
     require(set(runs) == expected, f"unexpected or missing run(s): {sorted(set(runs) ^ expected)}")
-    for load, seed in itertools.product(loads, SEEDS):
-        require(len({runs[load, tau, seed]["scheduled"] for tau in TAUS}) == 1,
-                f"unequal offered demand at load {load} and seed {seed}")
-
+    for load in loads:
+        for seed in design[load]:
+            require(len({runs[load, tau, seed]["scheduled"] for tau in TAUS}) == 1,
+                    f"unequal offered demand at load {load} and seed {seed}")
+    common_seeds = sorted(set.intersection(*(set(group) for group in design.values())))
+    require(bool(common_seeds), "demand comparison requires at least one shared seed")
+    response = []
     cells, pairs, effects = [], [], []
     for load, tau in itertools.product(loads, TAUS):
-        rows = [runs[load, tau, seed] for seed in SEEDS]
+        matched = [runs[load, tau, seed] for seed in common_seeds]
+        response_cell = dict(load=load, tau=tau, n=len(matched))
+        for m in ("arrived","vehicle_km"):
+            values = [run[m] for run in matched]
+            response_cell[m] = mean(values)
+            response_cell[m+"_min"] = min(values)
+            response_cell[m+"_max"] = max(values)
+        response.append(response_cell)
+        rows = [runs[load, tau, seed] for seed in design[load]]
         cell = dict(load=load, tau=tau, n=len(rows))
         for m in MEASURES:
             cell[m] = mean(r[m] for r in rows)
@@ -130,7 +138,7 @@ def aggregate(runs_dir):
             continue
         for m in MEASURES:
             differences, baselines = [], []
-            for seed in SEEDS:
+            for seed in design[load]:
                 base, treated = runs[load, TAUS[0], seed][m], runs[load, tau, seed][m]
                 delta = treated - base
                 pairs.append(dict(load=load, reference_tau=TAUS[0], tau=tau, seed=seed,
@@ -144,11 +152,12 @@ def aggregate(runs_dir):
                                                  if mean(baselines) else "")))
     peaks = []
     for tau in TAUS:
-        group = [cell for cell in cells if cell["tau"] == tau]
+        group = [cell for cell in response if cell["tau"] == tau]
         maximum = max(c["arrived"] for c in group)
         for c in group:
             if c["arrived"] == maximum:
-                peaks.append(dict(tau=tau, load=c["load"], mean_arrivals_per_hour=maximum,
+                peaks.append(dict(tau=tau, load=c["load"], n=len(common_seeds), seeds=" ".join(map(str,common_seeds)),
+                                  mean_arrivals_per_hour=maximum,
                                   boundary=c["load"] in (loads[0], loads[-1])))
     timeline = []
     for (load, tau, begin), group in sorted(time_bins.items()):
@@ -160,7 +169,7 @@ def aggregate(runs_dir):
 
     return {"runs.csv": [runs[k] for k in sorted(runs)], "cells.csv": cells,
             "paired_runs.csv": pairs, "paired_effects.csv": effects,
-            "observed_peaks.csv": peaks, "time_profile.csv": timeline}
+            "observed_peaks.csv": peaks, "load_response.csv": response, "time_profile.csv": timeline}
 
 
 def plot(cells, output):
@@ -194,15 +203,19 @@ def plot(cells, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runs", type=Path, default=ROOT / "results/runs")
-    parser.add_argument("--output", type=Path, default=ROOT / "results/derived")
+    parser.add_argument("--study", choices=["idm","krauss"], default="idm")
+    parser.add_argument("--runs", type=Path)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--figure", type=Path, default=ROOT / "paper/throughput.png")
     parser.add_argument("--check", action="store_true",
                         help="recompute and compare every derived CSV with the saved file")
     parser.add_argument("--no-figure", action="store_true",
                         help="skip chart generation; only standard-library Python is then required")
     args = parser.parse_args()
-    tables = aggregate(args.runs)
+    design = json.loads((ROOT / "config/city_design.json").read_text())[args.study]
+    base = ROOT / ("results/highres" if args.study == "idm" else "results")
+    args.output = args.output or base / "derived"
+    tables = aggregate(args.runs or base/"runs", {float(k):v for k,v in design.items()})
     if not args.check:
         args.output.mkdir(parents=True, exist_ok=True)
     for name, rows in tables.items():
@@ -214,7 +227,7 @@ def main():
             destination.write_text(contents)
     if not (args.check or args.no_figure):
         args.figure.parent.mkdir(parents=True, exist_ok=True)
-        plot(tables["cells.csv"], args.figure)
+        plot(tables["load_response.csv"], args.figure)
     print(f"Validated {len(tables['runs.csv'])} runs and {len(tables['cells.csv'])} cells.")
 
 

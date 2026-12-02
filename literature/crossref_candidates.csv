@@ -1,0 +1,234 @@
+doi,online_or_publication_date,title,first_author,venue,query_ranks
+10.1002/9781394255306.ch5,2025-01-03,Robust Adaptive Vibration Control for a String with Time‐Varying Output Constraint,,Dynamic Modeling and Neural Network‐Based Intelligent Control of Flexible Systems,5:30
+10.1007/978-3-031-58164-9,2024,Deterministic Car-Following Traffic Models,Sipahi,SpringerBriefs in Electrical and Computer Engineering,4:17
+10.1007/978-3-031-58164-9_1,2024-11-08,Traffic Flow Modeling,Sipahi,SpringerBriefs in Electrical and Computer Engineering Deterministic Car-Following Traffic Models,4:26 7:27
+10.1007/978-3-031-58164-9_3,2024-11-08,Stability Analysis Framework of Delay Systems,Sipahi,SpringerBriefs in Electrical and Computer Engineering Deterministic Car-Following Traffic Models,4:5
+10.1007/978-3-031-58164-9_4,2024-11-08,Linear Stability of Traffic Flow Models with Discrete Delays,Sipahi,SpringerBriefs in Electrical and Computer Engineering Deterministic Car-Following Traffic Models,4:18
+10.1007/978-3-031-58164-9_5,2024-11-08,Linear Stability of Traffic Flow Models with Distributed Delays,Sipahi,SpringerBriefs in Electrical and Computer Engineering Deterministic Car-Following Traffic Models,4:19
+10.1007/978-3-031-93922-8_11,2025-06-13,Elementary Car-Following Models,Treiber,Traffic Flow Dynamics,1:12 7:20
+10.1007/978-3-031-93922-8_12,2025-06-13,Car-Following Models Based on Driving Strategies,Treiber,Traffic Flow Dynamics,1:15
+10.1007/978-3-031-93922-8_17,2025-06-13,Calibration and Validation,Treiber,Traffic Flow Dynamics,7:16
+10.1007/978-3-031-93922-8_21,2025-06-13,Traffic Flow Breakdown and Traffic-State Recognition,Treiber,Traffic Flow Dynamics,3:28
+10.1007/978-981-96-1037-2_7,2025-03-20,"Dynamical Analysis of Car-Following Model Considering Anticipation, Time Delay and Feedback Effect",Yadav,"Lecture Notes in Civil Engineering Proceedings of the 7th International Conference of Transportation Research Group of India (CTRG 2023), Volume 2",4:24
+10.1007/978-981-97-9644-1_2,2024-11-21,Calibration of Car-Following Behavior Based on Monocular Camera,Liu,Lecture Notes in Civil Engineering The Proceedings of the 11th International Conference on Traffic and Transportation Studies,7:26
+10.1007/978-981-99-7976-9_47,2024-05-26,A Jam-Absorption Driving System Based on Moving Jam Propagation Speed Estimation with Camera Sensors,Li,Lecture Notes in Civil Engineering Traffic and Granular Flow '22,6:6
+10.1007/s11071-026-13075-6,2026-09-28,Nonlinear car-following dynamics modeling and uncertainty quantification for following vehicle trajectory generation in mixed traffic environments,Ji,Nonlinear Dynamics,7:4
+10.1007/s12205-024-0640-4,2024,Analysis of Time Headway Characteristics at the Curbside Bus Stop on Multi-Lane Divided Urban Arterials under Mixed Traffic Conditions,Pallela,KSCE Journal of Civil Engineering,2:13
+10.1007/s42154-024-00307-x,2025-02-24,Incorporating Head-to-Tail String Stability into Model Predictive Leading Cruise Control of Mixed Traffic by Control Matching,Wang,Automotive Innovation,5:28
+10.1007/s44285-025-00047-2,2025-06-25,Adaptive cruise control design for enhancing stability,Wu,Urban Lifeline,5:24
+10.1016/b978-0-44-333192-3.00002-x,2026,Front Matter,,Autonomous Driving and Traffic Dynamics in Road Transportation,6:22
+10.1016/b978-0-44-333192-3.00003-1,2026,Copyright,,Autonomous Driving and Traffic Dynamics in Road Transportation,6:12
+10.1016/b978-0-44-333192-3.00004-3,2026,Dedication,,Autonomous Driving and Traffic Dynamics in Road Transportation,6:11
+10.1016/b978-0-44-333192-3.00005-5,2026,Contents,,Autonomous Driving and Traffic Dynamics in Road Transportation,6:18
+10.1016/b978-0-44-333192-3.00006-7,2026,Biography,,Autonomous Driving and Traffic Dynamics in Road Transportation,6:13
+10.1016/b978-0-44-333192-3.00007-9,2026,Foreword,Zheng,Autonomous Driving and Traffic Dynamics in Road Transportation,6:24
+10.1016/b978-0-44-333192-3.00011-0,2026,Human driving behavior,Makridis,Autonomous Driving and Traffic Dynamics in Road Transportation,6:25
+10.1016/b978-0-44-333192-3.00012-2,2026,Human driving modeling,Makridis,Autonomous Driving and Traffic Dynamics in Road Transportation,6:26
+10.1016/b978-0-44-333192-3.00016-x,2026,Traffic flow fundamentals,Makridis,Autonomous Driving and Traffic Dynamics in Road Transportation,6:9
+10.1016/b978-0-44-333192-3.00017-1,2026,Mixed traffic flow,Makridis,Autonomous Driving and Traffic Dynamics in Road Transportation,6:7
+10.1016/b978-0-44-333192-3.00019-5,2026,Highway traffic management,Zhang,Autonomous Driving and Traffic Dynamics in Road Transportation,6:14
+10.1016/b978-0-44-333192-3.00020-1,2026,Urban traffic management,Zhang,Autonomous Driving and Traffic Dynamics in Road Transportation,6:16
+10.1016/b978-0-44-333192-3.00021-3,2026,Infrastructure and mixed traffic,Makridis,Autonomous Driving and Traffic Dynamics in Road Transportation,6:10
+10.1016/b978-0-44-333192-3.00022-5,2026,Index,,Autonomous Driving and Traffic Dynamics in Road Transportation,6:19
+10.1016/b978-0-443-14081-5.00024-6,2026,Data-Driven Adaptive Optimal Control of Vehicular Platoons With Ensured String Stability,Gao,Encyclopedia of Systems and Control Engineering,5:23
+10.1016/b978-0-443-33757-4.00002-6,2026,Waves,Ni,Traffic Flow Theory,2:25
+10.1016/c2024-0-03967-7,2026,Autonomous Driving and Traffic Dynamics in Road Transportation,,,6:5
+10.1016/j.aap.2026.108697,2026-10,"Evaluation, optimization, verification of traffic rules for automated vehicles in freeway lane-changing scenario",Zang,Accident Analysis &amp; Prevention,3:15
+10.1016/j.aei.2026.104532,2026-07,A physics-informed and stochastic KAN framework for car-following behavior modeling of human-driven vehicles in mixed traffic flow,Yu,Advanced Engineering Informatics,1:16
+10.1016/j.amc.2022.127637,2023-03,A stochastic model for stop-and-go phenomenon in traffic oscillation: On the prospective of macro and micro traffic flow,Wen,Applied Mathematics and Computation,2:18
+10.1016/j.amc.2022.127775,2023-04,String stability in traffic flows,Corli,Applied Mathematics and Computation,8:12
+10.1016/j.chaos.2025.116105,2025-04,Analysis of heterogeneous traffic flow model integrating dynamic time headway and driver compliance uncertainty-aware,Ma,"Chaos, Solitons &amp; Fractals",2:16
+10.1016/j.chaos.2025.117679,2026-03,Car-following modeling with multi-model driving assistance and stability analysis under heterogeneous time delay,Yang,"Chaos, Solitons &amp; Fractals",4:1
+10.1016/j.cjph.2026.05.015,2026-10,Fundamental diagram-based traffic nonlinear transition for mixed traffic with heterogeneous car-following models incorporating human driver distraction and external disturbance,Guo,Chinese Journal of Physics,4:11
+10.1016/j.energy.2024.131333,2024-07,Energy-optimal car-following model for connected automated vehicles considering traffic flow stability,Qin,Energy,1:18
+10.1016/j.fraope.2024.100181,2024-12,Stability of heterogeneous linear and nonlinear car-following models,Ehrhardt,Franklin Open,4:3
+10.1016/j.ifacol.2025.10.026,2025,Fundamental Limit on Time Headway for String Stability of Vehicular Platooning,Wang,IFAC-PapersOnLine,8:6
+10.1016/j.nls.2026.100256,2026-12,Stability and bifurcation analysis: V2V-enabled car-following model with driver memory and multi-vehicle interaction,Redhu,Nonlinear Science,4:12
+10.1016/j.physa.2023.129366,2024-01,Differential variable speed limit control strategy consider lane assignment at the freeway lane drop bottleneck,Jin,Physica A: Statistical Mechanics and its Applications,3:17
+10.1016/j.physa.2024.129680,2024-04,Corrigendum to “System-size dependence of a jam-absorption driving strategy to remove traffic jam caused by a sag under the presence of traffic instability” [Physica A 600 (2022) 127512],Nishi,Physica A: Statistical Mechanics and its Applications,6:2
+10.1016/j.physa.2024.129792,2024-05,Distance headway-based safety evaluation of emerging mixed traffic flow under snowy weather,Fu,Physica A: Statistical Mechanics and its Applications,2:12
+10.1016/j.physa.2025.130485,2025-04,The elimination and absorption mechanism of oscillatory motion wave based on jam-absorption driving for mixed traffic flow in intelligent connected environment,Shen,Physica A: Statistical Mechanics and its Applications,6:8
+10.1016/j.physa.2025.130519,2025-05,Car following dynamics in mixed traffic flow of autonomous and human-driven vehicles: Complex networks approach,Hu,Physica A: Statistical Mechanics and its Applications,1:28
+10.1016/j.physa.2025.130998,2025-12,Impact of headway uncertainty on traffic flow: Asymptotic and local stability analysis of car-following model,Yadav,Physica A: Statistical Mechanics and its Applications,2:20
+10.1016/j.rineng.2026.112793,2026-12,Machine learning based prediction of discharge headway at internal and external signalized intersection under mixed traffic conditions,Lone,Results in Engineering,8:7
+10.1016/j.rinp.2025.108513,2025-12,An enhanced microscopic car-following model incorporating human driver behavioral dynamics in response to taillight cues,Hosen,Results in Physics,4:30
+10.1016/j.trc.2023.104039,2023-03,Unified framework for over-damped string stable adaptive cruise control systems,Khound,Transportation Research Part C: Emerging Technologies,5:26
+10.1016/j.trc.2024.104525,2024-03,On the string stability of neural network-based car-following models: A generic analysis framework,Zhang,Transportation Research Part C: Emerging Technologies,4:23
+10.1016/j.trc.2024.104578,2024-11,Implications of stop-and-go traffic on training learning-based car-following control,Zhou,Transportation Research Part C: Emerging Technologies,2:27
+10.1016/j.trc.2024.104931,2025-01,"Dynamic characteristics of commercial Adaptive Cruise Control across driving situations: Response time, string stability, and asymmetric behavior",Yu,Transportation Research Part C: Emerging Technologies,5:2
+10.1016/j.trc.2025.105074,2025-05,Driving towards stability and efficiency: A variable time gap strategy for Adaptive Cruise Control,El-Baklish,Transportation Research Part C: Emerging Technologies,5:5
+10.1016/j.trc.2026.105943,2026-12,Vehicle-enabled control of traffic at lane-drop bottlenecks on freeway via speed and lane-changing advisories to connected vehicles as moving actuators,He,Transportation Research Part C: Emerging Technologies,3:4
+10.1016/j.trf.2024.06.024,2024-08,Risk-taking behind the wheel: Validation of the Road Traffic Behaviours Questionnaire based on data from Polish car drivers,Baran,Transportation Research Part F: Traffic Psychology and Behaviour,7:23
+10.1016/j.trf.2024.11.022,2025-01,"Empirical analysis of car-following behavior: Impacts of driver demographics, leading vehicle types, and speed limits on driver behavior and safety",Hussain,Transportation Research Part F: Traffic Psychology and Behaviour,7:24
+10.1016/j.trf.2025.103365,2026-01,Initial validation of a United States video speed test to measure speed propensity,Nees,Transportation Research Part F: Traffic Psychology and Behaviour,7:19
+10.1016/j.trf.2025.103372,2026-01,Is road safety effective in promoting eco-driving? An experiment on how benefit framing affects eco-driving intentions among Montreal drivers,St-Arnaud,Transportation Research Part F: Traffic Psychology and Behaviour,6:21
+10.1016/j.trf.2026.103635,2026-05,The presentation of intelligent speed assistance systems in car showrooms: Insights from car salespeople and customers,Grozev,Transportation Research Part F: Traffic Psychology and Behaviour,7:22
+10.1016/j.trip.2025.101482,2025-07,Spatio-temporal Graph Convolutional Neural Network for traffic signal prediction in large-scale urban networks,Komarovsky,Transportation Research Interdisciplinary Perspectives,8:26
+10.1038/s41598-025-14760-z,2025-08-09,A dilemma study of the traffic flow system emerged due to the lane-change by follower’s tailgating effect,Sueyoshi,Scientific Reports,2:19
+10.1049/itr2.12412,2023-08-08,Lane‐changing control with balancing lane flow at freeway merge bottlenecks in a connected vehicle environment: Application of a PID controller,Kim,IET Intelligent Transport Systems,3:20
+10.1051/978-2-7598-3193-7.c001,2023-12-31,Preface,,Car following Dynamics: Experiments and Models,1:22
+10.1051/978-2-7598-3193-7.c003,2023-12-31,2. Traffic Oscillation Analysis,,Car following Dynamics: Experiments and Models,1:1 7:6
+10.1051/978-2-7598-3193-7.c004,2023-12-31,3. Car Following Behavior Analysis,,Car following Dynamics: Experiments and Models,1:10
+10.1051/978-2-7598-3193-7.c006,2023-12-31,5. Car Following Models,,Car following Dynamics: Experiments and Models,1:9
+10.1051/978-2-7598-3193-7.fm,2023-12-31,Frontmatter,,Car following Dynamics: Experiments and Models,1:25
+10.1051/978-2-7598-3193-7.toc,2023-12-31,Contents,,Car following Dynamics: Experiments and Models,1:19
+10.1051/978-2-7598-3194-4.c001,2023-12-31,Preface,,Car following Dynamics: Experiments and Models,1:21
+10.1051/978-2-7598-3194-4.c003,2023-12-31,2. Traffic Oscillation Analysis,,Car following Dynamics: Experiments and Models,1:2 7:7
+10.1051/978-2-7598-3194-4.c004,2023-12-31,3. Car Following Behavior Analysis,,Car following Dynamics: Experiments and Models,1:11
+10.1051/978-2-7598-3194-4.c006,2023-12-31,5. Car Following Models,,Car following Dynamics: Experiments and Models,1:8
+10.1051/978-2-7598-3194-4.c007,2023-12-31,6. Outlook,,Car following Dynamics: Experiments and Models,1:30
+10.1051/978-2-7598-3194-4.fm,2023-12-31,Frontmatter,,Car following Dynamics: Experiments and Models,1:24
+10.1051/978-2-7598-3194-4.toc,2023-12-31,Contents,,Car following Dynamics: Experiments and Models,1:23
+10.1061/9780784484869.178,2023-08-30,PCE Algorithm for Mixed Traffic Flow at Intersections Based on Saturated Time Headway,Cheng,CICTP 2023,2:6
+10.1061/9780784486948.362,2026-11-19,Combined Bus Holding and Signal Priority Strategy for Enhancing Headway Regularity on Urban Corridors,Long,CICTP 2026,8:9
+10.1061/9780784487020.058,2026-06-25,Impact of Slow-Moving Vehicles in the Left Lane on Urban Freeway Traffic: A Microscopic Traffic Modeling Study,Badshah,International Conference on Transportation and Development 2026,3:14
+10.1080/15389588.2023.2292974,2023-12-20,Effects of risky bus driving behaviors on motorcyclists’ and car drivers’ traffic safety perceptions in mixed traffic flow,Van-Huy,Traffic Injury Prevention,1:14
+10.1080/15389588.2024.2390086,2024-12-09,A study on lane-changing risk evolution of vehicle group based on potential field model in the freeway tunnel approach section,Zhang,Traffic Injury Prevention,3:7
+10.1080/15389588.2026.2738022,2026-11-04,Car-following characteristics and speed model of highway tunnel vehicles,Xu,Traffic Injury Prevention,7:3
+10.1080/15472450.2024.2307031,2024-01-26,Vehicle trajectory reconstruction for freeway traffic considering lane changing behaviors,Zhang,Journal of Intelligent Transportation Systems,3:11
+10.1080/19427867.2025.2478507,2025-03-21,String stability of the heterogeneous vehicle platoon considering connectivity uncertainty and autonomous driving levels under variable time headway strategy,Wang,Transportation Letters,8:17
+10.1080/19427867.2026.2656396,2026-04-07,Functional data analysis of human drivers’ car-following behavior in the mixed traffic of human-driven vehicles and autonomous vehicles,Park,Transportation Letters,1:13
+10.1080/21680566.2023.2241643,2023-08-07,Nonlinear longitudinal cooperative control of heterogeneous connected vehicle platoon considering car-following interactions and communication delay,Li,Transportmetrica B: Transport Dynamics,4:29
+10.1080/21680566.2024.2348592,2024-05-14,Calibration and validation of a hybrid traffic flow model based on vehicle trajectory data from a field car-following experiment,Di Pace,Transportmetrica B: Transport Dynamics,7:2
+10.1080/21680566.2025.2473885,2025-04-09,String instability mitigation of adaptive cruise control without modifying control laws: trajectory shaper and parameter estimation*,Zhou,Transportmetrica B: Transport Dynamics,5:22
+10.1080/21680566.2025.2586112,2025-12-11,Dynamic jam-absorption driving strategy for multi-lane mixed traffic flow,Zhang,Transportmetrica B: Transport Dynamics,6:17
+10.1080/23249935.2026.2629425,2026-02-11,Calibration of car-following models of human driven vehicles interacting with automated vehicles in mixed traffic: a driving simulator experiment,Reddy,Transportmetrica A: Transport Science,7:29
+10.1093/iti/liae010,2024-07-23,Fundamental diagram and stability analysis of mixed traffic considering heterogeneous car-following behaviors and platoon factors,Sun,Intelligent Transportation Infrastructure,1:7 4:20
+10.1109/access.2023.3296317,2023,Adaptive Cruise Control Based on Real-Time DDS Middleware,Almadani,IEEE Access,5:27
+10.1109/access.2026.3716361,2026,Model-Based Adaptive Cruise Control With Real-Time Hardware Validation in Stop-and-Go Traffic,Kotha,IEEE Access,2:22
+10.1109/cdc49753.2023.10383631,2023-12-13,Observer-Based Output Feedback Stabilization for Stop-and-Go Waves of Vehicle Traffic Flow,Luan,2023 62nd IEEE Conference on Decision and Control (CDC),2:1
+10.1109/cdc56724.2024.10886883,2024-12-16,String stability for predecessor-following platoons over channels with heterogeneous reception probabilities*,Maass,2024 IEEE 63rd Conference on Decision and Control (CDC),4:16
+10.1109/fists60717.2024.10485597,2024-02-26,"Unlocking The Potential Congestion Relief From Electric Vehicles (evs) - Field Experiments, Open Database, And Simulations Of EVs WITH Adaptive Cruise Control (acc)",Lapardhaja,2024 Forum for Innovative Sustainable Transportation Systems (FISTS),5:19
+10.1109/icdsinc66221.2025.11448196,2025-12-09,AI-Driven Adaptive Traffic Signal System Using YOLOv8 and IoT for Real-Time Urban Traffic Optimization,Pious,2025 1st International Conference on Data Science and Intelligent Network Computing (ICDSINC),8:30
+10.1109/ichms59971.2024.10555751,2024-05-15,Characterizing Heterogeneous Car-Following Behaviors of Human Drivers in Mixed Traffic,Sun,2024 IEEE 4th International Conference on Human-Machine Systems (ICHMS),1:3 4:15
+10.1109/icraic61978.2023.00053,2023-11-24,Platoon Stability for Cooperative Adaptive Cruise Control Systems with Communication Delay,Duan,"2023 3rd International Conference on Robotics, Automation and Intelligent Control (ICRAIC)",5:25
+10.1109/icstcc59206.2023.10308448,2023-10-11,Cooperative adaptive cruise control with string stability based on DMPC for vehicle platooning,Pauca,"2023 27th International Conference on System Theory, Control and Computing (ICSTCC)",5:4
+10.1109/ictle62418.2024.10703947,2024-08-23,Integrated Speed Planning and Energy Management Optimization for Hybrid Electric Buses in Car-Following Scenarios,Zhou,2024 12th International Conference on Traffic and Logistic Engineering (ICTLE),7:30
+10.1109/iteceats66641.2026.11592942,2026-06-10,String Stability Controller Design and Analysis for Co-operative Adaptive Cruise Control,Petrovic,2026 IEEE Transportation Electrification Conference &amp;amp; Expo (ITEC) &amp;amp; Electric Aircraft Technologies Symposium (EATS) (ITEC+EATS),5:7
+10.1109/itsc57777.2023.10421910,2023-09-24,Microsimacc: An Open Database For Field Experiments On The Potential Capacity Impact Of Commercial Adaptive Cruise Control (ACC),Yang,2023 IEEE 26th International Conference on Intelligent Transportation Systems (ITSC),5:11
+10.1109/itsc57777.2023.10422070,2023-09-24,Mitigation of Stop-and-Go Traffic Waves with Intelligent Vehicles at Low Market Penetration Rates,Martínez,2023 IEEE 26th International Conference on Intelligent Transportation Systems (ITSC),2:7
+10.1109/itsc60802.2025.11423796,2025-11-18,Real-Time Gap and Acceleration Adaptation in Adaptive Cruise Control Based on Driver Overrides,Chen,2025 IEEE 28th International Conference on Intelligent Transportation Systems (ITSC),5:13
+10.1109/jiot.2026.3749689,2026,Stability Analysis of Adaptive Cruise Control Based on In-Vehicle Time-Sensitive Networking,Liu,IEEE Internet of Things Journal,5:16
+10.1109/lcsys.2024.3392716,2024,String-Stable Cooperative Adaptive Cruise Control With Minimized Time Headway in the Face of Delayed Communication,Köroğlu,IEEE Control Systems Letters,5:3
+10.1109/lcsys.2024.3401092,2024,Dissipation of Stop-and-Go Waves in Traffic Flows Using Controlled Vehicles: A Macroscopic Approach,Goatin,IEEE Control Systems Letters,2:9
+10.1109/lcsys.2026.3654020,2026,Mesoscopic Digital Control for Disturbance String Stability via Constant Time-Headway Spacing Policies,Bonsanto,IEEE Control Systems Letters,8:13
+10.1109/nelex69209.2026.11590073,2026-05-08,Artificial Neural Network for Adaptive Urban Traffic Signal Control in SUMO,Madhu,2026 International Conference on Next Generation Electronics (NELEX),8:11
+10.1109/ojvt.2026.3682642,2026,String Stability of Vehicle Platoons Under Oscillatory Perturbations in Car-Following Models,Barhoumi,IEEE Open Journal of Vehicular Technology,4:22
+10.1109/smc53992.2023.10394260,2023-10-01,Real-Time Learning of Driving Gap Preference for Personalized Adaptive Cruise Control,Zhao,"2023 IEEE International Conference on Systems, Man, and Cybernetics (SMC)",5:14
+10.1109/tac.2023.3301308,2024-01,Leaderless Cooperative Adaptive Cruise Control Based on the Constant Time-Gap Spacing Policy,Rezaee,IEEE Transactions on Automatic Control,5:9
+10.1109/tac.2023.3337703,2024-07,Stabilization of Stop-and-Go Waves in Vehicle Traffic Flow,Zhang,IEEE Transactions on Automatic Control,2:3
+10.1109/tac.2025.3586770,2026-01,String Stability and Guaranteed Safety via Funnel Cruise Control for Vehicle Platoons,Berger,IEEE Transactions on Automatic Control,5:15
+10.1109/tai.2024.3511513,2025-05,Improving String Stability in Cooperative Adaptive Cruise Control Through Multiagent Reinforcement Learning With Potential-Driven Motivation,Jiang,IEEE Transactions on Artificial Intelligence,5:12
+10.1109/tits.2024.3368474,2024-07,Enhancing Car-Following Performance in Traffic Oscillations Using Expert Demonstration Reinforcement Learning,Li,IEEE Transactions on Intelligent Transportation Systems,7:14
+10.1109/tits.2024.3371426,2024-09,String Stability Analysis of Cooperative Adaptive Cruise Control Vehicles Considering Multi-Anticipation and Communication Delay,Bouadi,IEEE Transactions on Intelligent Transportation Systems,4:13 5:10
+10.1109/tits.2024.3380708,2024-09,A Sequence-to-Sequence Car-Following Model for Addressing Driver Reaction Delay and Cumulative Error in Multi-Step Prediction,Xu,IEEE Transactions on Intelligent Transportation Systems,4:7
+10.1109/tits.2024.3424447,2024-11,A Bounded Rationality-Aware Car-Following Strategy for Alleviating Cut-In Events and Traffic Disturbances in Traffic Oscillations,Li,IEEE Transactions on Intelligent Transportation Systems,7:8
+10.1109/tits.2026.3658644,2026-05,A Review of Stop-and-Go Traffic Wave Suppression Strategies: Variable Speed Limit Versus Jam-Absorption Driving,He,IEEE Transactions on Intelligent Transportation Systems,6:20
+10.1109/tits.2026.3742221,2026,Taming Spontaneous Stop-and-Go Traffic Waves: A Bifurcation Perspective of a Dynamical Map,Huang,IEEE Transactions on Intelligent Transportation Systems,2:14
+10.1109/tvt.2026.3749012,2026,"Sufficient Time-Headway Bounds for String Stability of ACC, CACC, and CACC+ Platoons Under Parasitic Actuation Delay",Ma,IEEE Transactions on Vehicular Technology,8:15
+10.1109/tvt.2026.3758651,2026,Delay-Dependent String Stability of Connected Train Platoons With Adaptive Time Headway,Wu,IEEE Transactions on Vehicular Technology,8:4
+10.1117/12.2668547,2023-02-16,Research on target reduction methods of headway and effect analysis for CBTC system of urban rail transit,Liu,Sixth International Conference on Traffic Engineering and Transportation System (ICTETS 2022),8:22
+10.1117/12.2668603,2023-02-16,Lane-changing decision model for autonomous vehicle under mixed traffic environment,Xu,Sixth International Conference on Traffic Engineering and Transportation System (ICTETS 2022),3:30
+10.1117/12.3015893,2024-02-20,Improving traffic efficiency at merge bottleneck: a combined variable speed limit and logic rule-based lane change control approach,Jiang,Seventh International Conference on Traffic Engineering and Transportation System (ICTETS 2023),3:2
+10.1117/12.3089261,2025-11-07,Modeling and simulation of heterogeneous traffic flow on two-lane road: a modified lane-changing model,Zhao,Fifth International Conference on Intelligent Traffic Systems and Smart City (ITSSC 2025),3:25
+10.1117/12.3102024,2026-02-01,Car-following control considering stochastic time headway using deep reinforcement learning,Zhao,International Conference on Frontiers of Traffic and Transportation Engineering (FTTE 2025),2:8
+10.1117/12.3122753,2026-08-25,Research on the construction and validation of CAV car-following model under heterogeneous traffic flow,Liu,Eleventh International Conference on Electromechanical Control Technology and Transportation (ICECTT 2026),7:9
+10.1117/12.3129345,2026-11-05,Graph neural network-based urban traffic flow prediction and signal optimization for smart city governance,Guo,"International Conference on Algorithms, Image Processing, and Deep Learning (AIPDL 2026)",8:19
+10.1117/12.3133547,2026-11-12,A transformer and graph neural network-based method for traffic forecasting and capacity optimization in global energy shipping networks,Gong,International Conference on Optical Signal Processing and Intelligent Algorithms (OSPIA 2026),8:23
+10.1137/25m1747890,2026-07-29,Stop-and-Go Waves in Car-Following Models,Fayolle,SIAM Journal on Applied Mathematics,2:11
+10.1142/9789811281990_0002,2023-12-20,"Models, Weak and Strong Anticipation",,Strong Anticipation,4:28
+10.1142/9789811281990_0004,2023-12-20,Strong Anticipation as Delay Compensation,,Strong Anticipation,4:14
+10.1142/9789811281990_0006,2023-12-20,Embodied Cognition/Embodied Anticipation,,Strong Anticipation,4:25
+10.1142/9789811286780_0006,2026-07-15,Calibration Verification and Validation,,Traffic Flow Modeling and Simulation,7:10
+10.1142/s0129183124500323,2023-08-31,Traffic flow study for a modified car-following model based on dynamical safety headway,He,International Journal of Modern Physics C,2:29
+10.1142/s0129183127501695,2026-11-06,Analysis of driver memory with V2X-enabled weighted speed in car-following traffic flow model,Dangi,International Journal of Modern Physics C,7:18
+10.1155/2024/5554608,2024-07-08,PID‐Based Freeway Work Zone Merge Control with Traffic State Prediction under Mixed Traffic Flow of Connected Automated Vehicles and Manual Vehicles,Kim,Journal of Advanced Transportation,3:19
+10.1155/atr/9242204,2026-11-28,A Cooperative Control Strategy for Mixed Traffic Flow at the Highway Incident Lane Drop Bottleneck,Yin,Journal of Advanced Transportation,3:18
+10.1177/03611981231215337,2024-01-03,Traffic Performance of Successive Freeway Merge Segments,Brandenburg,Transportation Research Record: Journal of the Transportation Research Board,3:29
+10.14525/jjce.v17i4.12,2023-10-01,Reinforcement Learning in Urban Network Traffic-signal Control,,Jordan Journal of Civil Engineering,8:8
+10.20944/preprints202306.1951.v1,2023-06-28,Identification and Factor Analysis of Traffic Conflicts in the Merge Area of Freeway Work Zone,WANG,,3:8
+10.21203/rs.3.rs-10773990/v1,2026-12-02,PnP-Based Road-Plane Metric Trajectory Reconstruction and Speed Estimation from Monocular Traffic Video,Tang,,7:15
+10.21203/rs.3.rs-4483521/v1,2024-06-10,A dilemma study of the traffic flow system emerged due to the lane-change by follower’s tailgating effect,Sueyoshi,,2:15
+10.21203/rs.3.rs-8196075/v1,2025-12-01,Optimization of Urban Traffic Flow: Capacity Analysis and Signal Timing Design at Pulchowk–Narayangadh,Subedi,,8:5
+10.21203/rs.3.rs-9636200/v1,2026-05-27,Optimization of Urban Traffic Network Signal Scheduling based on Vehicle Delay and Arterial Green Wave,You,,8:3
+10.2139/ssrn.4327149,2023,Co-Evolutionary Traffic Signal Control Using Reinforcement Learning for Road Networks Under Stochastic Capacity,Chiou,,8:24
+10.2139/ssrn.4403273,2023,Differential Variable Speed Limit Control Strategy Consider Lane Assignment at the Freeway Lane Drop Bottleneck,Jin,,3:1
+10.2139/ssrn.4413739,2023,Network Multi-scale Urban Traffic Control with Mixed Traffic Flow,Guo,,8:10
+10.2139/ssrn.4426201,2023,An Autonomous Platoon Formation Strategy to Optimize Cav Car-Following Stability Under Periodic Disturbance,Zhou,,1:17
+10.2139/ssrn.4440204,2023,Traffic Oscillation and Behavioural Modelling in Car Following: A Dynamic and Stochastic Perspective on Time Headway,Luo,,2:4
+10.2139/ssrn.4484036,2023,A Bounded Rationality-Aware Car-Following Strategy for Alleviating Cut-In Events and Traffic Disturbances in Traffic Oscillations,Li,,7:1
+10.2139/ssrn.4508050,2023,Analyzing the Characteristics of Car-Following Behaviors and Traffic Flow in Different Types of Freeway Tunnels,Shang,,1:29
+10.2139/ssrn.4517210,2023,"Review on Systematic Verification, Validation, and Calibration of Traffic Simulation in SDLC",Kumar,,7:13
+10.2139/ssrn.4606334,2023,Prevailing Driving Distraction Among Pakistani Drivers and its Impact on Traffic Flow and Safety-Improved Car-Following and Lane-Changing Models,Hussain,,1:6
+10.2139/ssrn.4632579,2023,Variable-Length Traffic State Prediction and Applications for Urban Network with Adaptive Signal Timing Plan,Huang,,8:21
+10.2139/ssrn.4701122,2024,Optimizing Freeway Bottleneck Capacity and Speed Harmonization in Connected and Autonomous Driving,Liu,,3:27
+10.2139/ssrn.4756940,2024,Separable Contextual Graph Neural Networks to Identify Tailgating-Oriented Traffic Congestion,LEE,,2:21
+10.2139/ssrn.4940014,2024,Nonlinear Oscillatory Response of Automated Vehicle Car-Following: Theoretical Analysis with Traffic State and Control Input Limits,Li,,7:25
+10.2139/ssrn.4953823,2024,Platoon or Individual: An Adaptive Car-Following Control of Connected and Automated Vehicles,Zong,,1:20
+10.2139/ssrn.4955670,2024,Analysis of Linear Stability and Damping Characteristics of Car-Following Model with Time Delay,Qiao,,4:8
+10.2139/ssrn.5079507,2025,A Car-Following Framework for Traffic Instability and Lane Changes,Mankowski,,1:4 7:12
+10.2139/ssrn.5137128,2025,Autonomous Vehicle Platoon Swarm Intelligent Car-Following Modeling and Dynamics Analysis with Particle Swarm Optimization Theory,Zhang,,1:27
+10.2139/ssrn.5169834,2025,Identification of Road Traffic Characteristics Affecting Autonomous Driving Behavior in Urban Mixed Traffic,Oh,,6:15
+10.2139/ssrn.5266851,2025,Collaborative Control of Lane Changing for Autonomous Vehicles in High-Density Heterogeneous Traffic Flow,Liu,,3:24
+10.2139/ssrn.5346018,2025,"Reciprocity in Traffic Stream: Theory, Empirics, and Validation for Role Reversal During Lane-Changing",Gupta,,3:23
+10.2139/ssrn.5372936,2025,A Study on Traffic Breakdown Phenomena in Mixed Traffic Flow,Li,,3:26
+10.2139/ssrn.5392079,2025,An Enhanced Microscopic Car-Following Model Incorporating Human Driver Behavioral Dynamics in Response to Taillight Cues,Hosen,,4:9
+10.2139/ssrn.5392080,2025,An Enhanced Microscopic Car-Following Model Incorporating Human Driver Behavioral Dynamics in Response to Taillight Cues,Hosen,,4:10
+10.2139/ssrn.5648589,2025,Extending Car-Following Models to Multi-Lane Traffic through Anticipation-Aware Dynamic Graph Networks,Wang,,4:21
+10.2139/ssrn.5892743,2026,A Lower Bound of the Time Headway for String Stabilizing ACC/CACC Systems Under Both Lag and Delay,Ma,,8:20
+10.2139/ssrn.6572338,2026,"Evaluation, Optimization, Verification of Traffic Rules for Autonomous Driving in Freeway Lane-changing Scenario",Zang,,3:3
+10.2139/ssrn.6862451,2026,Machine Learning Based Prediction of Discharge Headway at Signalized Intersection under Mixed Traffic Condition,Lone,,8:1
+10.2139/ssrn.7024497,2026,CTM-Augmented Proximal Policy Optimization for Joint Lane-Changing and Speed Advisory Control at Urban Lane-Drop Bottlenecks under Heterogeneous Traffic,Cao,,3:16
+10.2139/ssrn.7498221,2026,Fundamental Diagram Choice Shapes Travelling-Wave Dynamics and Parameter Calibration in Traffic Flow Models,Kajanová,,7:17
+10.2139/ssrn.7565019,2026,Individual and string stability regions with minimum time headway in ACC/CACC vehicular platoons,Gorski,,8:2
+10.2139/ssrn.7593491,2026,Switching feedback dynamics on a car-following ring: finite-wavelength instability and the exact margin balance of stop-and-go waves,Deng,,2:10
+10.22541/au.177429929.95709385/v1,2026-03-23,Spectral Gap and Stability of the Variationally Selected Internal Operator in the Dodecahedron Linear String Field Hypothesis (DLSFH),Valamontes,,5:8
+10.23967/c.wccm.2024.099,2024,Evaluation of effectiveness of traffic jam absorption driving using computer simulation,Yamada,16th World Congress on Computational Mechanics and 4th Pan American Congress on Computational Mechanics,6:4
+10.23967/wccm.2024.099,2024,Evaluation of effectiveness of traffic jam absorption driving using computer simulation,Yamada,16th World Congress on Computational Mechanics and 4th Pan American Congress on Computational Mechanics,6:3
+10.26599/etsd.2026.9190013,2026-04-24,&lt;p&gt;EV Platoon Dataset for OPD/TPD Car-Following Experiments&lt;/p&gt;,Zhu,ETS-Data,1:5
+10.28991/cej-2024-010-12-016,2024-12-01,Macroscopic Traffic Characterization Based on Distance Headway,Iftikhar,Civil Engineering Journal,2:30
+10.30939/ijastech..1469674,2024-09-30,Stability of Adaptive Cruise Control of Automated Vehicle Platoon under Constant Time Headway Policy,Luu,International Journal of Automotive Science And Technology,5:21
+10.31224/6039,2025-12-19,Stop-and-Go Wave Propagation in Real Highway  Traffic: Insights from Microscopic Trajectories and  Macroscopic Sensor Data,Mamidi,,2:28
+10.3138/csce-2025-0200,2026-05-27,Performance of Autonomous Vehicles at Lane-drop Bottleneck under Mixed Traffic Environment,Chen,"9th International Conference on Advanced Composite Materials in Bridges and Structures, 2025, Volume 4",3:10
+10.3390/a16060298,2023-06-15,Prediction of Freeway Traffic Breakdown Using Artificial Neural Networks,Zhao,Algorithms,3:12
+10.3390/app13127234,2023-06-17,A Microscopic Traffic Model Considering Time Headway and Distance Headway,Ali,Applied Sciences,2:2
+10.3390/app132011262,2023-10-13,A New Traffic System on Driver Sensitivity and Safe Distance Headway,Khan,Applied Sciences,2:17
+10.3390/app14041362,2024-02-07,Enhancing Freeway Traffic Capacity: The Impact of Autonomous Vehicle Platooning Intensity,Chang,Applied Sciences,3:21
+10.3390/app14041424,2024-02-09,A Helly Model-Based MPC Control System for Jam-Absorption Driving Strategy against Traffic Waves in Mixed Traffic,Li,Applied Sciences,6:1
+10.3390/app16083658,2026-04-09,Network-Level Time-of-Day Boundary Optimization for Urban Signal Control Based on Traffic Detector Data,Seo,Applied Sciences,8:18
+10.3390/asi9050096,2026-04-30,"A Systematic Review of Eco-Adaptive Cruise Control for Electric Vehicles: Control Strategies, Computational Challenges, and the Simulation-to-Reality Gap",Mahdy,Applied System Innovation,5:29
+10.3390/electronics13101875,2024-05-10,A Nonlinear Control Design for Cooperative Adaptive Cruise Control with Time-Varying Communication Delay,Bonab,Electronics,5:20
+10.3390/electronics14020304,2025-01-14,A Multi-Regime Car-Following Model Capturing Traffic Breakdown,Li,Electronics,7:28
+10.3390/electronics14091851,2025-05-01,Swarm Intelligent Car-Following Model for Autonomous Vehicle Platoon Based on Particle Swarm Optimization Theory,Zhang,Electronics,1:26
+10.3390/fractalfract10070465,2026-07-10,A Fractional-Order Proportional-Derivative Controller Synthesis for String-Stable Cooperative Adaptive Cruise Control Systems,Astekin,Fractal and Fractional,5:18
+10.3390/futuretransp4040066,2024-11-05,Fast-Time Simulations to Study the Capacity of a Traffic Network Aimed at Urban Air Mobility,Di Mascio,Future Transportation,8:27
+10.3390/infrastructures11080278,2026-08-06,Identifying Intersection Groups for Traffic Signal Coordination in Urban Road Networks: A Network Partitioning Approach,Kuai,Infrastructures,8:25
+10.3390/machines12030165,2024-02-28,Sampled-Data Cooperative Adaptive Cruise Control for String-Stable Vehicle Platooning with Communication Delays: A Linear Matrix Inequality Approach,Jang,Machines,5:17
+10.3390/math13040652,2025-02-16,"The Application of Cusp Catastrophe Theory to Analyze Road Traffic Potential Characteristics, Considering Headway, with Urban Data",Gu,Mathematics,8:16
+10.3390/math14224152,2026-11-12,"String Stability of Learned Car-Following Models: Audit, Differentiable Penalties, a Certified Hybrid and Corridor-Level Validation",Gorodnichev,Mathematics,4:4
+10.3390/s25113518,2025-06-03,String Stability Analysis and Design Guidelines for PD Controllers in Adaptive Cruise Control Systems,Lee,Sensors,5:1
+10.3390/s25175434,2025-09-02,PD Control with Feedforward Compensation for String Stable Cooperative Adaptive Cruise Control in Vehicle Platoons,Lee,Sensors,5:6
+10.3390/s26196287,2026-10-04,A Temporal–Section–Lane–Class Network for Freeway Lane-Level Mixed Traffic Flow Prediction,Gao,Sensors,3:22
+10.3390/su15032050,2023-01-20,Capacity Drop at Freeway Ramp Merges with Its Replication in Macroscopic and Microscopic Traffic Simulations: A Tutorial Report,Wang,Sustainability,3:9
+10.3390/su151411314,2023-07-20,Identification and Factor Analysis of Traffic Conflicts in the Merge Area of Freeway Work Zone,Wang,Sustainability,3:13
+10.3390/su16146182,2024-07-19,Inter- and Intra-Driver Reaction Time Heterogeneity in Car-Following Situations,Tawfeek,Sustainability,4:2
+10.3390/su18147025,2026-07-09,Calibration of SUMO Car-Following and Lane-Change Models for Heterogeneous Traffic on Egyptian Two-Lane Two-Way Roads,Shahdah,Sustainability,7:21
+10.3390/sym18020256,2026-01-30,Symmetry Breaking in Car-Following Dynamics: Suppressing Traffic Oscillations via Asymmetric Dynamic Delays,Jiao,Symmetry,7:5
+10.36108/ujees/0202.20.0150,2025-11-16,Time Headway as Indices of Traffic Congestion,Emmanuel.,Uniosun Journal of Engineering and Environmental Sciences,2:23
+10.36227/techrxiv.173272641.13297029/v1,2024-11-27,Optimizing Urban Traffic Signal Control Using Deep Q-Networks and Reinforcement Learning Techniques,Ganghas,,8:28
+10.36227/techrxiv.177220548.88602064/v1,2026-02-27,Characterization of Bidirectional Information Flow Topology on Time Headway in Connected and Autonomous Vehicles,Ma,,2:26
+10.3934/dcds.2025064,2025,Microscopic hysteretic traffic model and stop-and-go waves,Fan,Discrete and Continuous Dynamical Systems,2:5
+10.3934/mcrf.2024062,2024,Stability of ring roads and string stability of car following models,Chou,Mathematical Control and Related Fields,4:6
+10.4271/2025-01-7190,2025-02-21,"An Integrated Lane Change Control Method for Freeway Segments with
+                    Lane Drop in a Connected Mixed Traffic Environment",Ma,SAE Technical Paper Series,3:5
+10.5040/9781526521880.chapter-010,2023,Drink/drug driving,Linehan,A Practical Approach to Road Traffic Law,6:28
+10.5040/9781526521880.chapter-011,2023,Careless driving,Lee,A Practical Approach to Road Traffic Law,6:27
+10.5040/9781526521880.chapter-012,2023,Dangerous driving,Scutt,A Practical Approach to Road Traffic Law,6:23
+10.5040/9781526521880.chapter-015,2023,Causing death by dangerous driving or careless driving,KC,A Practical Approach to Road Traffic Law,6:29
+10.54941/ahfe1005247,2024,Redundant Brake Lights Design: Impact on Reaction Times of the Following Driver,Wang,AHFE International Advances in Human Factors of Transportation,4:27
+10.55329/wuxs2531,2026-01-24,Prevalence of drink driving in road traffic in Denmark,Hels,Traffic Safety Research,6:30
+10.61186/jsdp.22.1.53,2025-05-01,Intelligent routing of the money-carrying vehicle in the urban traffic network of Shiraz,asadzadeh,Signal and Data Processing,8:14
+10.61416/ceai.v26i2.8834,2024-06-27,Reducing Time Headway for Cooperative Vehicle Following in Platoon via Information Flow Topology,Hung,Journal of Control Engineering and Applied Informatics,2:24
+10.64388/irev9i11-1717872,2026-05-19,Intelligent Traffic Signal Control Using Reinforcement Learning for Adaptive Urban Traffic Management,,Iconic Research and Engineering Journals,8:29
+10.7307/ptt.v35i3.118,2023-06-28,A Safety Control Method of Car-Following Trajectory Planning Based on LSTM,Chen,Promet - Traffic&amp;Transportation,7:11
+10.7307/ptt.v37i6.854,2025-10-27,Cooperative Lane-Changing Optimisation of Connected and Autonomous Vehicles in Freeway Merging Area,LIU,Promet - Traffic&amp;Transportation,3:6
