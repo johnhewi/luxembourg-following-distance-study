@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional>
+  <inductionLoop id="pch407_east_0" lane="-31496#0_0" pos="233.516" period="300" file="pch_counts.xml" />
+  <inductionLoop id="pch407_east_1" lane="-31496#0_1" pos="234.018" period="300" file="pch_counts.xml" />
+  <inductionLoop id="pch407_east_2" lane="-31496#0_2" pos="234.520" period="300" file="pch_counts.xml" />
+  <inductionLoop id="pch407_west_0" lane="--31496#0_0" pos="702.225" period="300" file="pch_counts.xml" />
+  <inductionLoop id="pch407_west_1" lane="--31496#0_1" pos="702.725" period="300" file="pch_counts.xml" />
+  <inductionLoop id="pch407_west_2" lane="--31496#0_2" pos="703.223" period="300" file="pch_counts.xml" />
+  <inductionLoop id="pch1429_south_0" lane="-31622#2_0" pos="599.520" period="300" file="pch_counts.xml" />
+  <inductionLoop id="pch1429_south_1" lane="-31622#2_1" pos="600.187" period="300" file="pch_counts.xml" />
+  <inductionLoop id="pch1429_south_2" lane="-31622#2_2" pos="600.863" period="300" file="pch_counts.xml" />
+  <inductionLoop id="pch1429_north_0" lane="-30668#14_0" pos="832.241" period="300" file="pch_counts.xml" />
+  <inductionLoop id="pch1429_north_1" lane="-30668#14_1" pos="832.424" period="300" file="pch_counts.xml" />
+  <inductionLoop id="pch1429_north_2" lane="-30668#14_2" pos="832.617" period="300" file="pch_counts.xml" />
+</additional>
