@@ -89,7 +89,7 @@ def network(work, netconvert):
     assert lane_lengths == [LENGTH/4]*4
 
 
-def run(work, sumo, field, model, seed, a=.73, b=1.67, tau=1.):
+def run(work, sumo, field, model, seed, a=.73, b=1.67, tau=1., *, action_step=None, ballistic=False):
     count = len(field)
     end = int(field[0][0][-1])
     x0 = np.array([x[0] % LENGTH for t,x in field])
@@ -113,6 +113,10 @@ def run(work, sumo, field, model, seed, a=.73, b=1.67, tau=1.):
            '--seed',str(seed),'--no-step-log','--fcd-output','fcd.xml','--fcd-output.attributes',
            'id,edge,lane,pos','--precision','6','--statistic-output','stats.xml','--time-to-teleport','-1',
            '--collision.action','warn','--xml-validation','never','--eager-insert']
+    if action_step is not None:
+        cmd += ['--default.action-step-length', str(action_step)]
+    if ballistic:
+        cmd.append('--step-method.ballistic')
     with (work/'sumo.log').open('w') as log:
         subprocess.run(cmd, cwd=work,stdout=log,stderr=subprocess.STDOUT,check=True)
     root = ET.parse(work/'stats.xml').getroot()
