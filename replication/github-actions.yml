@@ -37,5 +37,4 @@ jobs:
           python scripts/select_gates.py
           git diff --exit-code -- config/gates.json
           python scripts/run_idm_city.py --loads 1 --taus 1 --seeds 11 --output work/replay
-          diff -u results/highres/runs/load1_tau1_seed11/bins.csv work/replay/load1_tau1_seed11/bins.csv
-          diff -u results/highres/runs/load1_tau1_seed11/gates.csv work/replay/load1_tau1_seed11/gates.csv
+          python scripts/verify_replay.py results/highres/runs/load1_tau1_seed11 work/replay/load1_tau1_seed11
