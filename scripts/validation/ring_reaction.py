@@ -27,7 +27,7 @@ def main():
         target = summarize(field, end-90, end, include_slow_share=True)
         profiles = [('field', None, target, None)]
         for ballistic, interval in [(False, .1), (True, .1), (True, .5), (True, 1.)]:
-            tracks, diagnostics = run(work, sumo, field, 'IDM', 11, action_step=interval, ballistic=ballistic)
+            tracks, diagnostics = run(work, sumo, field, 'IDM', 11, action_step=interval if ballistic else None, ballistic=ballistic)
             method = 'ballistic' if ballistic else 'Euler'
             log = (work/'sumo.log').read_text()
             diagnostics['collision_times_s'] = '|'.join(re.findall(r'collision with [^\n]*?time=([\d.]+)',log))
