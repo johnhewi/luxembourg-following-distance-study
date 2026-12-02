@@ -52,7 +52,7 @@ def main():
     per_seed = ', '.join(f'{n(r,"difference"):+,.0f}' for r in sorted(differences,key=lambda r:int(r['seed'])))
     body.extend(['',f'At 2.0 s the model completed {diff_words(delta)} trips per hour on average than at 1.0 s ({pct:+.1f}%). The three individual paired changes were {per_seed} trips in seed order. The same number of vehicles requested entry in corresponding headway treatments. Network production changed by {km_pct:+.1f}%, including the movement of trips still underway at 09:00.','',
                  '### Demand and local flow','',
-                 'At the three offered loads, the completed trips below compare seed 11 at every point. Parentheses in the first column give the total trips scheduled during 08:00–09:00, including buses.','',
+                 'At the four offered loads, the completed trips below compare seed 11 at every point. Parentheses in the first column give the total trips scheduled during 08:00–09:00, including buses.','',
                  '| Offered load (scheduled vehicles) | 1.0 s | 1.5 s | 2.0 s |',
                  '| --- | ---: | ---: | ---: |'])
     response={(float(r['load']),float(r['tau'])):r for r in read('load_response.csv')}

@@ -45,11 +45,11 @@ diff -u results/highres/runs/load1_tau1_seed11/bins.csv work/replay/load1_tau1_s
 diff -u results/highres/runs/load1_tau1_seed11/gates.csv work/replay/load1_tau1_seed11/gates.csv
 ```
 
-To repeat the full high-resolution experiment, run both commands from the same checkout. They cover nine runs at the source demand and six single-seed demand probes. The original demand provides the replicated estimate. The throughput-versus-load curve uses the one seed common to all loads. Choose a worker count that fits the machine. Each SUMO instance is single-threaded and the complete sweep can take several hours on a laptop.
+To repeat the full high-resolution experiment, run both commands from the same checkout. They cover nine runs at the source demand and nine single-seed demand probes, including the exploratory 0.50× load. The original demand provides the replicated estimate. The throughput-versus-load curve uses the one seed common to all loads. Choose a worker count that fits the machine. Each SUMO instance is single-threaded and the complete sweep can take several hours on a laptop.
 
 ```sh
 python scripts/run_idm_city.py --loads 1 --seeds 11 22 33 --jobs 6 --output work/replay
-python scripts/run_idm_city.py --loads 0.75 1.25 --seeds 11 --jobs 6 --output work/replay
+python scripts/run_idm_city.py --loads 0.5 0.75 1.25 --seeds 11 --jobs 6 --output work/replay
 python scripts/analyze.py --study idm --runs work/replay --check
 python scripts/analyze_panel.py --runs work/replay --output work/replayed-panel
 ```
