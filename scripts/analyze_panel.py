@@ -9,6 +9,8 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean, median
 
+from run_experiment import draw
+
 ROOT = Path(__file__).resolve().parents[1]
 PEAK, END, STEP = 28800, 32400, 0.1
 TAUS = (1., 1.5, 2.)
@@ -65,11 +67,16 @@ def main():
             raise ValueError(f"Unexpected run geometry in {meta}")
         key=dict(load=info['load'],tau=info['tau'],seed=info['seed'])
         panel={i: Driver() for i in info['probe_ids']}
+        # Only original probe IDs can be observed. Scaled-up copies are separate
+        # vehicles, and scaled-down runs omit some designated base trips by design.
+        scheduled={i for i in panel if info['load']>=1 or draw(i, 'scale')<info['load']*2**64}
         samples=0
         with gzip.open(meta.parent/'probes.csv.gz','rt',newline='') as stream:
             for row in csv.DictReader(stream):
                 if not PEAK<=float(row['time'])<END:
                     raise ValueError(f"Time outside measured hour in {meta}")
+                if row['id'] not in scheduled:
+                    raise ValueError(f"Unscheduled probe {row['id']} in {meta}")
                 panel[row['id']].observe(row)
                 samples+=1
         if samples!=info['probe_rows'] or not samples:
@@ -79,10 +86,11 @@ def main():
             for field in ('samples','moving','braking','no_leader','acc2'):
                 setattr(pooled,field,getattr(pooled,field)+getattr(driver,field))
             pooled.gaps.extend(driver.gaps)
-        hourly.append(key | dict(planned=len(panel), observed=sum(d.samples>0 for d in panel.values()))
+        hourly.append(key | dict(planned=len(panel), scheduled=len(scheduled),
+                                 observed=sum(d.samples>0 for d in panel.values()))
                       | pooled.metrics())
         by_case[info['load'],info['seed'],info['tau']]={i:d.metrics() for i,d in panel.items()}
-        raw.extend(key | dict(probe=i) | d.metrics() for i,d in panel.items())
+        raw.extend(key | dict(probe=i, scheduled=int(i in scheduled)) | d.metrics() for i,d in panel.items())
 
     if not hourly:
         p.error("No completed probe runs")
