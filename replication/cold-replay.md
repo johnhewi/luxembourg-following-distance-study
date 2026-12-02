@@ -1,0 +1,7 @@
+# Independent replay of the high-resolution primary case
+
+On 2 December 2026, the original-demand, 1.0 s preferred-gap, seed 11 city case was rerun in a separate Linux x86-64 directory on the same shared computer. The replay fetched the original LuST files from the pinned revision and verified the [input hashes](../inputs/lust.sha256). It downloaded and installed a fresh PyPI `eclipse-sumo==1.24.0` manylinux2014 x86-64 wheel, SHA-256 `bcf9fffb52e50661b0ecdce8bcbc9db25baaaf2d3935160be33c41f75abbfb6c`. Both runs used the repository's driver assignment and simulation scripts.
+
+All **72,000 consecutive traffic-summary states** from 07:00:00.0 through 08:59:59.9 matched across runs on every recorded attribute except the discarded wall-clock computation duration. All raw gate interval attributes matched. The five-minute city and gate tables, the 364,188 published individual probe observations, and the traffic diagnostics matched. The compressed probe file was byte-for-byte identical, SHA-256 `e7c8d6d153886625704ef8811f4712136c0d6833d99f7d490a8786f8567bc085`. The published [comparison command](../scripts/verify_replay.py) also passed.
+
+On this host the low-priority run took 3 h 16 min (11,785 s). The scenario inputs occupied 172 MiB, the installed simulator 288 MiB, the downloaded wheel 91 MiB, generated case work files 52 MiB, and research output 4.4 MiB. These timings and sizes describe a single case. Reproduction instructions and the study-wide checks are in the [project README](../README.md).
