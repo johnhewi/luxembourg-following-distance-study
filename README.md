@@ -46,6 +46,8 @@ python scripts/run_idm_city.py --loads 1 --taus 1 --seeds 11 --output work/repla
 python scripts/verify_replay.py results/highres/runs/load1_tau1_seed11 work/replay/load1_tau1_seed11
 ```
 
+A fresh run with independently downloaded inputs and a new SUMO 1.24.0 wheel reproduced all 72,000 state rows, 24 five-minute bins, gate observations, and 364,188 probe records for this case. [Independent replay record and checksums](replication/cold-replay.md).
+
 To repeat the full high-resolution experiment, run both commands from the same checkout. They cover nine runs at the source demand and nine single-seed demand probes, including the exploratory 0.50× load. The original demand provides the replicated estimate. The throughput-versus-load curve uses the one seed common to all loads. Choose a worker count that fits the machine. Each SUMO instance is single-threaded and the complete sweep can take several hours on a laptop.
 
 ```sh
