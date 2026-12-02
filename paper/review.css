@@ -1,0 +1,5 @@
+@page { @bottom-left { content: 'Following distance, string instability and traffic flow | Evidence review'; } }
+td { vertical-align: top; text-align: left; font-size: 9.2pt; }
+th { text-align: left; }
+td:first-child { width: 18%; font-weight: 600; }
+table { break-inside: auto; }
