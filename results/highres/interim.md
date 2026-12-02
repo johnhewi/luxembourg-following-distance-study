@@ -10,4 +10,4 @@ The 10 Hz Intelligent Driver Model ran through **08:45** in all nine original-de
 
 At the 2.0 s target, the change in mean completions versus 1.0 s is **-13.0%** during this window. Equal demand was offered at each setting. Actual entry and the number already on the road can differ.
 
-The [nine run records](interim.csv) give the before-and-after cumulative counter readings, including vehicle balance across each interval. Take the difference between the two arrival counters to obtain each cell. The eventual full-hour outcome, observed load response and safety diagnostics will be published in the same repository. [Study design](../../HIGH_RESOLUTION_DESIGN.md)
+The [nine run records](interim.csv) give the before-and-after cumulative counter readings, including vehicle balance across each interval. Take the difference between the two arrival counters to obtain each cell. The full-hour original-demand comparison is now available in the [paper](../../paper/paper.md#replicated-city-result). This file preserves the earlier 45-minute observation. [Study design](../../HIGH_RESOLUTION_DESIGN.md)

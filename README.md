@@ -4,7 +4,7 @@ This experiment changes private drivers’ preferred time gaps on the full Luxem
 
 **Read the [paper (PDF)](paper/paper.pdf), [paper source](paper/paper.md), [literature review](literature/REVIEW.pdf), and [bibliography](literature/references.bib).** The [original protocol](PROTOCOL.md), [higher-resolution design](HIGH_RESOLUTION_DESIGN.md), and [wave protocol](WAVE_PROTOCOL.md) document how the study evolved. The 10 Hz Intelligent Driver Model (IDM) is the primary city model. The three completed 0.5 s Krauß cases are an initial comparator.
 
-**Interim status.** The circuit, controlled-wave tests and initial Krauß city comparison are available. The high-resolution city batch is running. [Read the latest completed matched interval](results/highres/interim.md). Full-hour verification commands apply once the corresponding results are published.
+**Full-hour result at original demand.** At original city demand, the 10 Hz model averaged 11,461 destination completions at 1.0 s and 10,051 at 2.0 s (-12.3%, three paired seeds). Network distance driven changed by -9.5%. On a fixed-density circuit, moving from 1.0 to 1.5 seconds roughly halved near-stop time at almost identical circulation. The demand probes are running. [City run records](results/highres/runs) · [Earlier 45-minute observation](results/highres/interim.md)
 
 ## Check the published measurements
 

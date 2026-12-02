@@ -4,7 +4,7 @@
 
 ## Abstract
 
-A driver who leaves extra room can absorb a slowdown before it reaches the next car. The extra room also reduces the number of vehicles that can occupy a moving lane. We tested these competing effects in Eclipse SUMO using a Luxembourg demand schedule with 25,510 peak-hour departures, and examined the driver model separately on an uninterrupted lane and a closed circuit. In a 22-car circuit at fixed density, increasing the target time gap from 1.0 to 1.5 s reduced the vehicle-time spent nearly stopped from 48.7% to 21.6%, with nearly identical mean circulation. A 2.0 s target eliminated near-stops in the measurement window but reduced circulation by 21%. The model produced upstream-moving jams and amplified an imposed periodic disturbance. It overstated how long real drivers spent near a stop in two recorded circuit trials. <!-- city-abstract-start -->**Interim city result.** The initial Krauß model completed 22.9% fewer trips at the longer gap in one matched rush hour. The high-resolution Intelligent Driver Model (IDM) city runs and load sensitivity are in progress.<!-- city-abstract-end -->
+A driver who leaves extra room can absorb a slowdown before it reaches the next car. The extra room also reduces the number of vehicles that can occupy a moving lane. We tested these competing effects in Eclipse SUMO using a Luxembourg demand schedule with 25,510 peak-hour departures, and examined the driver model separately on an uninterrupted lane and a closed circuit. In a 22-car circuit at fixed density, increasing the target time gap from 1.0 to 1.5 s reduced the vehicle-time spent nearly stopped from 48.7% to 21.6%, with nearly identical mean circulation. A 2.0 s target eliminated near-stops in the measurement window but reduced circulation by 21%. The model produced upstream-moving jams and amplified an imposed periodic disturbance. It overstated how long real drivers spent near a stop in two recorded circuit trials. <!-- city-abstract-start -->At original city demand, the 10 Hz model averaged 11,461 destination completions at 1.0 s and 10,051 at 2.0 s (-12.3%, three paired seeds). Network distance driven changed by -9.5%. The load sensitivity is in progress.<!-- city-abstract-end -->
 
 ## Two predictions
 
@@ -22,9 +22,9 @@ We used Eclipse SUMO 1.24.0 and the fixed-route, fixed-signal Luxembourg SUMO Tr
 
 <p class="caption"><b>Figure 1.</b> All runs use the full network. The two monitoring sites were selected from assigned routes before examining throughput results.</p>
 
-The source schedules 24,028 private vehicles and 128 buses from 07:00 to 08:00. The next hour has the most departures in the 24-hour file, with 25,382 private vehicles and 128 buses. All city simulations start empty at 07:00, use one hour for warm-up, and measure outcomes from 08:00 up to 09:00. Local and through routes, bus service and traffic signals are fixed. A deterministic hash of each private vehicle’s ID assigns a persistent offset of −0.2, 0 or +0.2 s about a fleet target of 1.0, 1.5 or 2.0 s. At the original demand, the respective peak groups contain 8,434, 8,386 and 8,562 private trips, and the mean preference is 0.001 s above its target. The assigned gap changes for each individual by the specified treatment difference. Actual clearances vary with speed and traffic.
+The source schedules 24,028 private vehicles and 128 buses from 07:00 to 08:00. The next hour has the most departures in the 24-hour file, with 25,382 private vehicles and 128 buses. All city simulations start empty at 07:00, use one hour for warm-up, and measure outcomes from 08:00 up to 09:00. Local and through routes, bus service and traffic signals are fixed. A deterministic hash of each private vehicle’s ID assigns a persistent offset of −0.2, 0 or +0.2 s about a fleet target of 1.0, 1.5 or 2.0 s. At the original demand, the respective peak groups contain 8,434, 8,386 and 8,562 private trips, and the mean preference is 0.001 s above its target. The assigned gap changes for each individual by the specified treatment difference. Actual clearances vary with speed and traffic. This intervention shifts every private driver’s preference together. It estimates the effect of a change across the fleet. A single driver choosing to leave more room in otherwise unchanged traffic could have a different effect.
 
-The initial comparison used the default Krauß law at 0.5 s steps. The main model uses the IDM at 0.1 s steps, with private-car acceleration 0.73 m/s², comfortable deceleration 1.67 m/s² and free-flow exponent 4, following a published reference parameterization. SUMO integrates the behavior and records speeds at 10 Hz. The six LuST private types retain their lengths (4.5–7.0 m), standstill clearances (1.0–2.5 m) and speed parameters. Buses retain their baseline driver law. Matched time-gap contrasts within each driver model isolate the intervention; switching models also changes acceleration and braking behavior. [Treiber et al., 2000](https://doi.org/10.1103/PhysRevE.62.1805) · [SUMO car-following models](https://sumo.dlr.de/docs/Car-Following-Models.html)
+The initial comparison used the default Krauß law at 0.5 s steps. The main model uses the IDM at 0.1 s steps, with private-car acceleration 0.73 m/s², comfortable deceleration 1.67 m/s² and free-flow exponent 4, following a published reference parameterization. SUMO advances the traffic and permits a fresh driving decision every 0.1 s. The main simulations use the default decision interval and do not impose individual human perception delays. A target gap of 1 s describes desired clearance, independently of how often the driver reacts. The six LuST private types retain their lengths (4.5–7.0 m), standstill clearances (1.0–2.5 m) and speed parameters. Buses retain their baseline driver law. Matched time-gap contrasts within each driver model isolate the intervention; switching models also changes acceleration and braking behavior. [Treiber et al., 2000](https://doi.org/10.1103/PhysRevE.62.1805) · [SUMO car-following models](https://sumo.dlr.de/docs/Car-Following-Models/index.html#reaction-time)
 
 <div class="page"></div>
 
@@ -75,6 +75,8 @@ We set a quantitative criterion for the IDM before evaluating the field comparis
 
 We also evaluated a more elaborate Extended Intelligent Driver Model (EIDM) with perception and anticipation features on both recorded circuits. This retrospective check used LuST passenger-car acceleration and braking, with an IDM control using the same parameters. In the 22-car case its final speed SD was 0.27 m/s compared with 2.96 m/s in the recording. In the 23-car case it was 0.24 versus 2.07 m/s. The wave-speed slope alone looked more plausible in the first case even though the oscillation was much too small. Extra behavioral detail did not improve the joint validation under these parameters. [EIDM model study](https://eclipse.dev/sumo/documents/2020/SUMO2020_paper_28.pdf)
 
+We also held the physics and recording at 10 Hz while allowing IDM drivers on the circuits to update decisions every 0.1, 0.5 or 1.0 s. All three arms used the same ballistic integration method. With 22 cars, circulation fell from 843 to 810 to 778 veh/h as decisions became less frequent. Near-stop time was 52%, 54% and 44%, compared with 7.2% in the recording. Two simulated collisions occurred in the 1.0 s decision arm. The 23-car trial also remained much too slow. A slower decision clock changed the traffic but did not repair the model’s excess stopping. [Decision-interval protocol](../scripts/validation/reaction-protocol.md) · [Ring sensitivity measurements](../results/validation/ring_reaction.csv)
+
 An independent replay used 24 recorded passenger-car pairs from the US-101 and I-80 freeways. We chose 12 followers per site by a fixed hash among continuous same-lane, same-leader segments and forced the recorded leader's trajectory for 30 s using measured vehicle lengths. At a common 1.0 s preference, the city IDM gave the smallest mean episode errors for both speed and gap among four configurations. Speed RMSE averaged 0.745 m/s on US-101 and 0.692 m/s on I-80. Net-gap RMSE was 3.50 and 5.02 m. This is evidence about ordinary following behind an observed leader. The field drivers’ preferred gaps were unknown, and this test did not assign a gap policy or generate an endogenous jam. [US DOT NGSIM records](https://data.transportation.gov/d/8ect-6jqj) · [Episode selection and scoring](../scripts/validation/ngsim-protocol.md)
 
 <div class="page"></div>
@@ -85,6 +87,8 @@ The primary endpoint counts vehicles reaching their destinations during 08:00–
 
 We measure the gap effect at 1.0× demand with three matched seeds (11, 22, 33) and use 0.75× and 1.25× demand as load probes across the three gaps at seed 11. After reviewing entry queues and the first 45 minutes at original demand, but before inspecting either probe, we added an exploratory 0.50× load to help bracket a peak below the original demand. An independent hash selects the private trips to remove or duplicate; extra departures follow the original within the same five-minute bin. Bus timetables stay fixed. For comparisons across loads, use only seed 11 so each point has the same seed. The maximum observed hourly completion rate on that grid is conditional on the city, demand profile, available loads and observation horizon. A rising or falling endpoint leaves the location of a peak unbracketed. The simulation permits unlimited insertion delay, disables gridlock teleports, reports collisions without removing vehicles, and retains LuST’s 20-second junction-blocker setting. The inherited signal programs produce a conflicting-green warning at junction −30132.
 
+For an independent volume check, we placed six lane counters at each of two government traffic-counting stations, on the A1 at Kirchberg and the N5 at Helfent. We registered their locations and the calendar rule before inspecting volumes. We compare two-way totals for 08:00–09:00 against October weekdays in 2016 and 2017. A short roadway section around the primary motorway merge also records all vehicles at 10 Hz. [Station placement and calendar protocol](../scripts/validation/PCH.md)
+
 <div class="page"></div>
 
 ## Rush-hour results
@@ -93,7 +97,21 @@ The initial comparison completed 21,937, 19,331 and 16,923 trips for 1.0, 1.5 an
 
 <!-- city-results-start -->
 
-**High-resolution results are pending.** The main 10 Hz IDM city runs are active.
+### Replicated city result
+
+The table gives the three-seed means at the original demand of 25,510 scheduled peak-hour departures. A vehicle waiting to enter has reached its scheduled departure time and is still outside the network.
+
+| Target | Completed trips | Vehicle-km | On road at 08:00 | On road at 09:00 | Waiting to enter at 09:00 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1.0 s | 11,461 | 119,048 | 8,899 | 15,948 | 10,132 |
+| 1.5 s | 10,589 | 110,794 | 8,964 | 16,517 | 11,038 |
+| 2.0 s | 10,051 | 107,681 | 9,109 | 17,016 | 11,659 |
+
+At 2.0 s the city completed 1,410 fewer trips per hour than at 1.0 s (-12.3%). The paired changes for seeds 11, 22 and 33 were -1,677, -1,245, -1,308 trips. Distance driven changed by -9.5%, counting trips still underway when measurement ended.
+
+The busy motorway merge averaged 1,488 and 1,227 downstream crossings at 1.0 and 2.0 s. The monitored signal approach averaged 68 and 290. Vehicles can enter the network directly at the upstream end of that approach, so both entry delays and downstream service affect its count.
+
+The matched demand probes are in progress.
 
 <!-- city-results-end -->
 
