@@ -19,6 +19,8 @@ python3 scripts/verify_waves.py
 
 For an independent city replay, the analyzer accepts `--runs` pointing to an alternate tree. Every bin must reconcile scheduled demand with insertions and entry queues, and insertions with trip endings and running vehicles. The check verifies the full case manifest, time coverage, matched demand, two gate IDs and all derived CSVs. Source observations are retained at the resolution needed for each comparison. The full-city summary is aggregated from every simulation step. A small fixed panel also has 10 Hz leader/follower traces; the remaining vehicles do not have individual high-frequency trajectories in the published repository.
 
+An [optional GitHub Actions template](replication/github-actions.yml) performs the same table checks and supports a manual simulation replay. A repository maintainer can enable it by copying it to the workflows directory.
+
 ## Install and fetch the city
 
 The recorded simulations used 64-bit Linux and the Eclipse SUMO 1.24.0 Python wheel. Create a virtual environment with Python 3.10 or later. Some Linux distributions package venv support separately. The original city inputs total about 172 MiB. The fetcher verifies all 11 files with SHA-256 and can be run again after a partial download.
