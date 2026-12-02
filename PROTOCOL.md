@@ -1,0 +1,11 @@
+# Study design
+
+Design recorded before inspecting the production results. The simulation is an intervention on the preferred time gap of individual private vehicles in the LuST fixed-route morning peak.
+
+- Simulate 07:00–09:00 from an empty network. Use 07:00–08:00 to populate the network and 08:00–09:00 as the common measurement hour. Include trips that were already underway at 08:00.
+- Run a crossed design with preferred time-gap centers of 1.0, 1.5 and 2.0 seconds and private-vehicle demand of 1.0, 1.5 and 2.0 times the source schedule. Allow individual preferences to differ around the center. Hold buses, network, signals, vehicle lengths, standstill gaps and routes fixed across time gaps at each load.
+- Use three SUMO seeds per cell, matched across treatments. Report the raw replicates. The experimental unit is one network run. These replicates sample simulator variability conditional on one city and demand schedule.
+- The primary outcome is the count of all vehicles reaching their destination in the measurement hour. The primary comparison at original demand is 2.0 s minus 1.0 s, averaged across matched runs. Report the intermediate time gap as a dose-response check. For each time gap, also report the largest mean throughput among the tested demand levels. An endpoint maximum cannot establish the location of a capacity peak.
+- Examine network production in vehicle-km during the same hour, vehicles waiting to enter, vehicles halted on the network, and vehicle counts at two fixed locations. Select a motorway merge and a signal approach from network geometry and assigned route counts before examining results. Local flow is a possible explanation for aggregate patterns, with no presumption that either gate controls the whole city.
+- Check run duration, scheduled demand, completed trips, unfinished vehicles, discarded departures, teleports and collisions. Compare initial accumulation across treatments and examine time bins to identify transient operation.
+- If throughput is still rising at the heaviest load, extend the demand grid when feasible. Identify any extension separately. Distinguish the finite-grid maximum under this demand pattern from a sustainable citywide capacity.
