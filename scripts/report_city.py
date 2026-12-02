@@ -131,7 +131,13 @@ def demand_results(rows, responses, peaks):
 def main():
     rows = read("cells.csv")
     abstract, primary = primary_results(rows, read("paired_runs.csv"))
-    demand = demand_results(rows, read("load_response.csv"), read("observed_peaks.csv"))
+    peaks = read("observed_peaks.csv")
+    maxima = {float(r["tau"]): float(r["mean_arrivals_per_hour"]) for r in peaks}
+    abstract += (
+        " Across four tested demand levels at a common seed, the highest observed hourly "
+        f"trip counts were {maxima[1.0]:,.0f} at 1.0 s and {maxima[2.0]:,.0f} at 2.0 s."
+    )
+    demand = demand_results(rows, read("load_response.csv"), peaks)
     manuscript = replace_region(PAPER.read_text(), "abstract", abstract)
     manuscript = replace_region(manuscript, "results", "\n\n" + primary + "\n\n" + demand + "\n\n")
     PAPER.write_text(manuscript)
