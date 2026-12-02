@@ -1,0 +1,7 @@
+/data/
+/.venv/
+/work/
+/build/
+/runs/
+__pycache__/
+*.pyc
