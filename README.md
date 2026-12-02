@@ -4,7 +4,7 @@ This experiment changes private drivers’ preferred time gaps on the full Luxem
 
 **Read the [paper (PDF)](paper/paper.pdf), [paper source](paper/paper.md), [literature review](literature/REVIEW.pdf), and [bibliography](literature/references.bib).** The [original protocol](PROTOCOL.md), [higher-resolution design](HIGH_RESOLUTION_DESIGN.md), and [wave protocol](WAVE_PROTOCOL.md) document how the study evolved. The 10 Hz Intelligent Driver Model (IDM) is the primary city model. The three completed 0.5 s Krauß cases are an initial comparator.
 
-**Interim status.** The circuit, controlled-wave tests and initial Krauß city comparison are available. The high-resolution city batch is running. Its verification commands apply once the corresponding results are published.
+**Interim status.** The circuit, controlled-wave tests and initial Krauß city comparison are available. The high-resolution city batch is running. [Read the latest completed matched interval](results/highres/interim.md). Full-hour verification commands apply once the corresponding results are published.
 
 ## Check the published measurements
 
