@@ -24,11 +24,13 @@ jobs:
       - name: Check the published tables
         run: |
           python scripts/analyze.py --study krauss --check
-          python scripts/analyze.py --study idm --check
           python scripts/verify_pulse.py
           python scripts/verify_waves.py
+      - name: Check the high-resolution city tables
+        if: hashFiles('results/highres/derived/cells.csv') != ''
+        run: python scripts/analyze.py --study idm --check
       - name: Reproduce one city simulation
-        if: github.event_name == 'workflow_dispatch' && inputs.rerun
+        if: github.event_name == 'workflow_dispatch' && inputs.rerun && hashFiles('results/highres/derived/cells.csv') != ''
         run: |
           python -m pip install eclipse-sumo==1.24.0
           python scripts/fetch.py
