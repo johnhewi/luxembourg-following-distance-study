@@ -1,0 +1,96 @@
+# Can extra following distance pay for itself in city traffic?
+
+*Braking waves, trip completions and road capacity in the Luxembourg morning peak*
+
+## Abstract
+
+A driver who leaves extra room can absorb a slowdown before it reaches the next car. The extra room also reduces the number of vehicles that can occupy a moving lane. We tested these competing effects in Eclipse SUMO using a Luxembourg demand schedule with 25,510 peak-hour departures, and examined the driver model separately on an uninterrupted lane and a closed circuit. In a 22-car circuit at fixed density, increasing the target time gap from 1.0 to 1.5 s reduced the vehicle-time spent nearly stopped from 48.7% to 21.6%, with nearly identical mean circulation. A 2.0 s target eliminated near-stops in the measurement window but reduced circulation by 21%. The model produced upstream-moving jams and amplified an imposed periodic disturbance. It overstated how long real drivers spent near a stop in two recorded circuit trials. **Interim city result:** the initial Krauß model completed 22.9% fewer trips at the longer gap in one matched rush hour. The high-resolution Intelligent Driver Model (IDM) city runs and load sensitivity are in progress.
+
+## Two predictions
+
+If tight following makes each driver brake harder than the last, a small speed change can become a stop-and-go wave. Some larger gaps might interrupt this process. But at speed *v*, a vehicle of length *L* with standstill clearance *g* and time-gap preference *τ* occupies roughly *L + g + vτ* metres in equilibrium. An extra 0.5 s at 50 km/h costs about 6.9 m per vehicle. Even a wave-free stream can have a low discharge rate at this spacing. We test whether longer gaps damp the waves and, separately, whether the city completes more trips. [Car-following stability theory](https://doi.org/10.1287/opre.7.1.86) · [SUMO capacity model](https://sumo.dlr.de/docs/Simulation/RoadCapacity.html)
+
+Human convoy experiments in Hefei document growth in speed variability along a platoon. A particularly relevant comparison found greater acceleration variability when drivers were instructed to follow closely, while the two experiments’ rank-dependent patterns of speed variability were statistically indistinguishable. In a separate human-in-the-loop experiment, drivers who actively varied their buffer behind an oscillating leader drove more smoothly. A driver instructed to maintain momentum can act differently from a driver instructed to maintain a larger minimum gap. The present city intervention changes the latter. [Jiang et al., 2014](https://doi.org/10.1371/journal.pone.0094351) · [Zheng et al., 2023](https://doi.org/10.1080/21680566.2022.2123866) · [Lucas-Alba et al., 2020](https://doi.org/10.1016/j.trf.2020.09.011)
+
+<div class="page"></div>
+
+## City, traffic and intervention
+
+We used Eclipse SUMO 1.24.0 and the fixed-route, fixed-signal Luxembourg SUMO Traffic (LuST) scenario. Its network file contains 5,779 directed external edges, 1,568 lane-km, 201 signal controllers and 561 bus stops. It includes 26 ramp-to-motorway and 28 motorway-to-ramp directed edge connections. The source authors evaluated the historical traffic demand. Their validation does not establish the response of modern Luxembourg drivers to this intervention. [LuST evaluation](https://orbilu.uni.lu/handle/10993/28678) · [Pinned scenario](https://github.com/lcodeca/LuSTScenario/tree/5edb7ecb9ad196c39172b6eb95d19ed789f4b1a6) · [Eclipse SUMO](https://doi.org/10.1109/ITSC.2018.8569938)
+
+![City network and two observation sites](network.png)
+
+<p class="caption"><b>Figure 1.</b> All runs use the full network. The two monitoring sites were selected from assigned routes before examining throughput results.</p>
+
+The source schedules 24,028 private vehicles and 128 buses from 07:00 to 08:00. The next hour has the most departures in the 24-hour file, with 25,382 private vehicles and 128 buses. All city simulations start empty at 07:00, use one hour for warm-up, and measure outcomes from 08:00 up to 09:00. Local and through routes, bus service and traffic signals are fixed. A deterministic hash of each private vehicle’s ID assigns a persistent offset of −0.2, 0 or +0.2 s about a fleet target of 1.0, 1.5 or 2.0 s. At the original demand, the respective peak groups contain 8,434, 8,386 and 8,562 private trips, and the mean preference is 0.001 s above its target. The assigned gap changes for each individual by the specified treatment difference. Actual clearances vary with speed and traffic.
+
+The initial comparison used the default Krauß law at 0.5 s steps. The main model uses the IDM at 0.1 s steps, with private-car acceleration 0.73 m/s², comfortable deceleration 1.67 m/s² and free-flow exponent 4, following a published reference parameterization. SUMO integrates the behavior and records speeds at 10 Hz. The six LuST private types retain their lengths (4.5–7.0 m), standstill clearances (1.0–2.5 m) and speed parameters. Buses retain their baseline driver law. Matched time-gap contrasts within each driver model isolate the intervention; switching models also changes acceleration and braking behavior. [Treiber et al., 2000](https://doi.org/10.1103/PhysRevE.62.1805) · [SUMO car-following models](https://sumo.dlr.de/docs/Car-Following-Models.html)
+
+<div class="page"></div>
+
+## Does a small slowdown grow?
+
+We first checked whether the simulator could recreate the mechanism of interest. A lead vehicle on a single lane made an identical maneuver in front of 16 followers across three seeds. The paired control kept the lead speed constant. Subtracting control speeds from perturbed speeds isolates the imposed disturbance. Within each gap treatment we used the same initial state and seed in both arms. At a common cruising speed, the longer-gap platoons initially occupied more road. The ring experiment below holds road space fixed.
+
+In the initial pulse, the leader slowed from 20 to 16 m/s, held the lower speed briefly, then recovered. For Krauß, the mean maximum speed deficit at follower 16 was 1.84, 1.06 and 0.80 m/s as the target increased. Even the shortest-gap platoon attenuated this pulse. We therefore selected a second driver law based on a specified qualification test before examining its Luxembourg trip counts. Under the IDM we tested the same transient and a leader traveling at 10 m/s with sinusoidal speed fluctuations of amplitude 2 m/s and period 60 s. We measured the latter's amplitude at the forcing frequency over the last three cycles. A ratio above one indicates amplification of that frequency between the leader and the specified follower. [Finite-platoon stability analysis](https://doi.org/10.1016/j.trb.2020.10.004)
+
+![Speed disturbances along the high-resolution platoon](wave.png)
+
+<p class="caption"><b>Figure 2.</b> Leader and follower response to repeated speed changes. The gains compare like frequencies. The isolated pulse measures a different property of the same model.</p>
+
+| Target gap | Follower 16, transient peak gain | Follower 16, periodic gain at 10 Hz | Periodic gain at 20 Hz |
+| --- | ---: | ---: | ---: |
+| 1.0 s | 0.739 | 1.402 | 1.406 |
+| 1.5 s | 0.522 | 1.403 | 1.408 |
+| 2.0 s | 0.383 | 1.331 | 1.336 |
+
+The same model attenuated the brief pulse and amplified the slower oscillation. The periodic gain fell modestly at 2.0 s and changed little between 1.0 and 1.5 s. Repeating the experiment at 20 Hz preserved those results. Higher sampling alone cannot explain the comparison with the initial model because the following law also changed. Acceleration and speed give different answers here as well. The largest extra deceleration at follower 16 in the periodic test averaged 0.366, 0.398 and 0.376 m/s², against 0.209 m/s² at the leader. All 72 high-resolution pulse and periodic arms retained every vehicle with zero collisions or teleports.
+
+<div class="page"></div>
+
+## A closed road at fixed density
+
+We used published trajectories of 22 and 23 human-driven cars on a 230 m circuit to check the size and movement of a phantom jam. Each modeled car began at its observed position with its initial speed estimated from the recording. There were no junction controls, overtaking or imposed lead-car braking. The empirical positions were sampled at about 3 Hz. For both the recordings and the 10 Hz simulations, speed was estimated from displacement over a centered one-second interval. Measurements used the final 90 s with endpoint trimming. The wave-speed estimate tracks the circular centroid of the slow vehicles. Negative speed means that the slow cluster travels opposite to the cars. The modeled driver's gap, length and acceleration were unobserved for each human participant. [Sugiyama et al., 2008](https://doi.org/10.1088/1367-2630/10/3/033001) · [Nakayama et al., 2009](https://doi.org/10.1088/1367-2630/11/8/083025)
+
+| 22-car circuit | Vehicle-time below 1 m/s | Mean within-driver speed SD | Circulation |
+| --- | ---: | ---: | ---: |
+| Human recording | 7.2% | 2.96 m/s | 2,082 veh/h |
+| IDM, 1.0 s | 48.7% | 2.89 m/s | 880 veh/h |
+| IDM, 1.5 s | 21.6% | 1.45 m/s | 879 veh/h |
+| IDM, 2.0 s | 0.0% | 0.30 m/s | 692 veh/h |
+
+Circulation is the vehicle count times mean speed divided by circuit length. The human participants’ preferred gaps are unknown. The simulator alone permits a controlled gap comparison at identical vehicle count, road length and starting positions. The 1.5 s setting roughly halved near-stop time with little change in flow. At 2.0 s cars moved at a nearly uniform lower speed. The 23-car ring gave the same qualitative result, with near-stop time falling from 53.2% to 28.0% to 0%, and circulation of 815, 815 and 644 veh/h. The measured human circulation there was 1,738 veh/h.
+
+![Modeled traffic waves at two time gaps](ring.png)
+
+<p class="caption"><b>Figure 3.</b> Simulated 22-car circuit with identical road length, car count and starting positions. Compare the passage of the slow cluster across positions with the speed of the smoother traffic.</p>
+
+<div class="page"></div>
+
+## Where the simulator misses human traffic
+
+The canonical IDM recreated stop-and-go motion on the 22-car circuit but sent the wave backward at 13.9 km/h; the observed wave traveled at 23.1 km/h. Mean speed was 2.56 m/s, well below the observed 6.05 m/s. The initial Krauß behavioral law, tested here at 0.1 s for the ring comparison, settled to almost uniform speed. Its final speed SD was about 0.014 m/s. Thus a fine numerical time step and this real road geometry were insufficient on their own to reproduce the human experiment.
+
+We set a quantitative criterion for the IDM before evaluating the field comparison. The model had to reproduce a developed stop-and-go range, coherent upstream propagation, and both the speed SD and wave speed within 30% of the measurements, with zero collisions or teleports. It failed that joint criterion. A fit over 35 acceleration/deceleration combinations on the first ring selected 1.3/2.5 m/s². On the unseen 23-car case its wave traveled 37% too fast in magnitude. Each seed had one collision at initialization: the smallest spacing between recorded positions was 4.75 m and the modeled cars were 5.0 m long. The nominal IDM also failed the joint criterion on that second case. We retained the literature-based parameters for the city intervention. The paper treats them as a mechanism test with known quantitative errors. [External benchmark protocol and replication](../scripts/validation/README.md)
+
+## How we measure the city effect
+
+The primary endpoint counts vehicles reaching their destinations during 08:00–09:00, including trips underway at 08:00. Network production integrates the speed of all moving and halted vehicles over time; vehicles dwelling at scheduled stops contribute zero distance. The network-wide speed and vehicle count are sampled every 0.1 s in the main experiment. A trip ending after 09:00 contributes its peak-hour movement to production. A bus counts once. We also measure vehicles waiting to enter, vehicles already inside, halted vehicles, collision events and teleports. Every five-minute bin must reconcile the number scheduled with actual entries and the change in entry queue, and actual entries with endings and the change in on-road accumulation. [SUMO summary definitions](https://sumo.dlr.de/docs/Simulation/Output/Summary.html) · [Network production and trip completion](https://escholarship.org/uc/item/1b07t4q7)
+
+We measure the gap effect at 1.0× demand with three matched seeds (11, 22, 33) and use 0.75× and 1.25× demand as load probes across the three gaps at seed 11. An independent hash selects the private trips to remove or duplicate; extra departures follow the original within the same five-minute bin. Bus timetables stay fixed. For comparisons across loads, use only seed 11 so each point has the same seed. The maximum observed hourly completion rate on that grid is conditional on the city, demand profile, available loads and observation horizon. A rising or falling endpoint leaves the location of a peak unbracketed. The simulation permits unlimited insertion delay, disables gridlock teleports, reports collisions without removing vehicles, and retains LuST’s 20-second junction-blocker setting. The inherited signal programs produce a conflicting-green warning at junction −30132.
+
+<div class="page"></div>
+
+## Rush-hour results
+
+The initial comparison completed 21,937, 19,331 and 16,923 trips for 1.0, 1.5 and 2.0 s respectively under the original demand and seed 11. Production fell from 201,711 through 185,362 to 165,953 vehicle-km. At 09:00, 3,337, 4,826 and 5,191 vehicles were waiting to enter. A fresh simulation using independently downloaded inputs reproduced the baseline bin and gate CSVs byte for byte. The original multiseed, heavy-load Krauß sweep was superseded after the braking-wave question arose. Only these three completed cases are included.
+
+**High-resolution results are pending.** The main 10 Hz IDM city runs are active; no partial-hour counts are used in the high-resolution city comparison.
+
+## Interpretation
+
+The circuit demonstrates a causal effect *inside the model*. With the same cars occupying the same road, a larger preferred gap reduced severe stops. Whether this raises capacity depends on what was constraining traffic beforehand. A queue with repeated severe braking may recover flow as oscillations diminish. A saturated signal can discharge fewer cars if headways at the stop line grow. A short gap observed at a ramp can result from a merge, so data showing short gaps next to a wave cannot by themselves establish the direction of causation. Recent field work at consecutive freeway merges and mixed-vehicle platoon experiments reinforces the need to measure local discharge, amplification and throughput separately. [Chen et al., 2025](https://doi.org/10.1016/j.physa.2025.130961) · [Zheng et al., 2025](https://doi.org/10.1287/trsc.2023.0377) · [Karabulut et al., 2023](https://doi.org/10.31127/tuje.1020765)
+
+These experiments concern a fixed preferred time gap for one day, a historical network, and drivers with fixed routes. They do not settle whether real drivers who deliberately anticipate a wave and vary their gap can increase throughput at a particular bottleneck. Dynamic gap control is a distinct strategy investigated in recent traffic theory. A 2026 analysis of human adaptation, currently a preprint, also suggests that real spacing responses vary by driving condition. The more consequential limitation here is empirical: the model misses human mean speed and the amount of near-stop time under dense conditions. [El-Baklish et al., 2025](https://doi.org/10.1016/j.trc.2025.105074) · [Zhou et al., 2026, preprint](https://arxiv.org/abs/2606.26868) · [Ma et al., 2026](https://doi.org/10.1016/j.trc.2026.105565)
+
+The repository contains the [evidence review](../literature/REVIEW.md), [bibliography](../literature/references.bib), recorded designs, all completed case summaries and scripts to repeat the analyses. Original licensed data are retrieved by checksum from their respective authors. See the [replication guide](../README.md).

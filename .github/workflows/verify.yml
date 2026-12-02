@@ -1,0 +1,39 @@
+name: Verify the traffic study
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      rerun:
+        description: Also rerun the original-demand 1.0 s case with seed 11
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the published tables
+        run: |
+          python scripts/analyze.py --study krauss --check
+          python scripts/analyze.py --study idm --check
+          python scripts/verify_pulse.py
+          python scripts/verify_waves.py
+      - name: Reproduce one city simulation
+        if: github.event_name == 'workflow_dispatch' && inputs.rerun
+        run: |
+          python -m pip install eclipse-sumo==1.24.0
+          python scripts/fetch.py
+          python scripts/select_gates.py
+          git diff --exit-code -- config/gates.json
+          python scripts/run_idm_city.py --loads 1 --taus 1 --seeds 11 --output work/replay
+          diff -u results/highres/runs/load1_tau1_seed11/bins.csv work/replay/load1_tau1_seed11/bins.csv
+          diff -u results/highres/runs/load1_tau1_seed11/gates.csv work/replay/load1_tau1_seed11/gates.csv

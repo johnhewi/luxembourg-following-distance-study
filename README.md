@@ -1,0 +1,98 @@
+# Can extra following distance pay for itself in city traffic?
+
+This experiment changes private drivers’ preferred time gaps on the full Luxembourg SUMO Traffic (LuST) network. It tests whether increased clearance can damp braking waves, and whether the city then completes more trips during rush hour. Those two outcomes can move in different directions.
+
+**Read the [paper (PDF)](paper/paper.pdf), [paper source](paper/paper.md), [literature review](literature/REVIEW.pdf), and [bibliography](literature/references.bib).** The [original protocol](PROTOCOL.md), [higher-resolution design](HIGH_RESOLUTION_DESIGN.md), and [wave protocol](WAVE_PROTOCOL.md) document how the study evolved. The 10 Hz Intelligent Driver Model (IDM) is the primary city model. The three completed 0.5 s Krauß cases are an initial comparator.
+
+## Check the published measurements
+
+From the repository root with Python 3.10 or later, run the commands below. They recompute the city tables from five-minute observations and the braking metrics from matched trajectories without requiring a SUMO installation. The smoke and production designs are separate. The completed Krauß comparison comprises only seed 11 at original demand.
+
+```sh
+python3 scripts/analyze.py --study krauss --check
+python3 scripts/analyze.py --study idm --check
+python3 scripts/verify_pulse.py
+python3 scripts/verify_waves.py
+```
+
+For an independent city replay, the analyzer accepts `--runs` pointing to an alternate tree. Every bin must reconcile scheduled demand with insertions and entry queues, and insertions with trip endings and running vehicles. The check verifies the full case manifest, time coverage, matched demand, two gate IDs and all derived CSVs. Source observations are retained at the resolution needed for each comparison. The full-city summary is aggregated from every simulation step. A small fixed panel also has 10 Hz leader/follower traces; the remaining vehicles do not have individual high-frequency trajectories in the published repository.
+
+## Install and fetch the city
+
+The recorded simulations used 64-bit Linux and the Eclipse SUMO 1.24.0 Python wheel. Create a virtual environment with Python 3.10 or later. Some Linux distributions package venv support separately. The original city inputs total about 172 MiB. The fetcher verifies all 11 files with SHA-256 and can be run again after a partial download.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install eclipse-sumo==1.24.0
+sumo --version
+python scripts/fetch.py
+python scripts/describe_scenario.py
+python scripts/select_gates.py
+```
+
+## Replay the full city
+
+Each run simulates 07:00–09:00, and the outcome window is 08:00–09:00. To reproduce one primary case and compare the numeric observations:
+
+```sh
+python scripts/run_idm_city.py --loads 1 --taus 1 --seeds 11 --output work/replay
+diff -u results/highres/runs/load1_tau1_seed11/bins.csv work/replay/load1_tau1_seed11/bins.csv
+diff -u results/highres/runs/load1_tau1_seed11/gates.csv work/replay/load1_tau1_seed11/gates.csv
+```
+
+To repeat the full high-resolution experiment, run both commands from the same checkout. They cover nine runs at the source demand and six single-seed demand probes. The original demand provides the replicated estimate. The throughput-versus-load curve uses the one seed common to all loads. Choose a worker count that fits the machine. Each SUMO instance is single-threaded and the complete sweep can take several hours on a laptop.
+
+```sh
+python scripts/run_idm_city.py --loads 1 --seeds 11 22 33 --jobs 6 --output work/replay
+python scripts/run_idm_city.py --loads 0.75 1.25 --seeds 11 --jobs 6 --output work/replay
+python scripts/analyze.py --study idm --runs work/replay --check
+python scripts/analyze_panel.py --runs work/replay --output work/replayed-panel
+```
+
+This command reproduces all three completed initial-model cases:
+
+```sh
+python scripts/run_experiment.py --loads 1 --seeds 11 --jobs 3 --output work/replay-krauss
+python scripts/analyze.py --study krauss --runs work/replay-krauss --check
+```
+
+Raw city summaries, gate measurements, exact SUMO configuration headers and run logs are retained under `work/` on the machine that runs them. With the same pinned Linux build, inputs and seeds, counts can be compared exactly. Other builds or platforms can diverge after numerically sensitive vehicle interactions.
+
+## Reproduce the braking and human-trajectory comparisons
+
+```sh
+python -m pip install numpy==1.26.4 -r requirements-plot.txt
+python scripts/run_pulse.py --model krauss
+python scripts/run_pulse.py --model idm
+for step in 0.1 0.05; do
+  for stimulus in pulse wave; do
+    python scripts/run_waves.py --model idm --step "$step" --stimulus "$stimulus"
+  done
+done
+python scripts/verify_pulse.py
+python scripts/verify_waves.py
+python scripts/validation/ring.py
+python scripts/validation/ring_gap.py
+```
+
+The [ring benchmark documentation](scripts/validation/README.md) gives the field-data provenance, use restrictions, vehicle initialization, speed estimator, calibration grid and held-out trial. The original human recordings are fetched from their authors and stay outside version control. Only aggregate human measurements are redistributed. The separate [space–time plot](paper/ring.png) shows simulated trajectories.
+
+## Where to find the evidence
+
+| Files | Meaning |
+| --- | --- |
+| `results/highres/runs/*/{bins.csv,gates.csv,metadata.json}` | High-resolution city observations and whole-run diagnostics. Bin labels are seconds after midnight. Gates count all lanes. Trips and buses each count once per destination arrival. |
+| `results/highres/derived/` | One row per run, seed means, paired contrasts, time profiles, common-seed load response and highest measured throughput across the grid. |
+| `results/highres/panel/` | Realized following time gaps and braking among preselected private trips. Probe coverage varies with traffic, entry delay, leader visibility and the end time. |
+| `results/runs/`, `results/derived/` | Same city outcomes for the initial Krauß comparison. Its supplementary edge-based distance estimate may count a vehicle overlapping two reporting edges; primary vehicle-km integrates citywide motion once per timestep. |
+| `results/pulse/`, `results/pulse_idm/`, `results/waves/` | Paired leader/control speed traces, follower-rank responses and diagnostics on an uninterrupted lane. |
+| `results/validation/` | Measured human and simulated ring statistics, all 35 training-grid candidates, held-out evaluation and the fixed-density gap intervention. |
+| `literature/` | Evidence synthesis, dated Crossref discovery records, and machine-readable curated references. The search script records query terms and date limits. |
+| `inputs/lust.sha256`, `config/` | Input hashes, selected observation edges and expected city cases. |
+
+To regenerate the figures, run `scripts/analyze.py`, `scripts/plot_network.py`, `scripts/plot_pulse.py`, `scripts/plot_wave.py`, and `scripts/validation/plot_ring.py` with Python. The PDF renderer uses Python-Markdown 3.5.2, WeasyPrint 61.1, pydyf 0.9.0, system Pango libraries and the Liberation Serif and DejaVu Sans fonts. Run `python scripts/render_paper.py` for the paper and add `--review` for the literature review.
+
+## Sources
+
+The city network, fixed DUE routes, bus service and signal programs come from the [pinned LuST revision](https://github.com/lcodeca/LuSTScenario/tree/5edb7ecb9ad196c39172b6eb95d19ed789f4b1a6). LuST is available under its [original MIT license](inputs/LuST-LICENSE.md). The map derives from its road network. The [LuST authors’ evaluation](https://orbilu.uni.lu/handle/10993/28678), [SUMO model documentation](https://sumo.dlr.de/docs/Car-Following-Models.html) and [field data source](https://mathematical-society-of-traffic-flow.github.io/) document the underlying tools and observations.
