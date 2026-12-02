@@ -1,0 +1,5 @@
+year,gate,edge,nearest_station,locality,road,distance_m,stations_in_archive
+2016,motorway_merge,-31622#7-AddedOnRampEdge,445,HOWALD,N3,3146.1,169
+2016,signal_approach,--30542#1,400,BONNEVOIE,N2,2320.4,169
+2017,motorway_merge,-31622#7-AddedOnRampEdge,445,HOWALD,N3,3146.1,174
+2017,signal_approach,--30542#1,400,BONNEVOIE,N2,2320.4,174
