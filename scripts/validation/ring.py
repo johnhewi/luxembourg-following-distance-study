@@ -51,7 +51,7 @@ def field_tracks(case):
     return tracks
 
 
-def summarize(tracks, begin=160, end=250):
+def summarize(tracks, begin=160, end=250, include_slow_share=False):
     # Compute the same centered one-second position differences in both sources.
     # Empirical observations are 3 Hz, interpolated to analysis times for alignment.
     grid = np.arange(begin + .5, end - .5 + 1e-6, STEP)
@@ -66,10 +66,11 @@ def summarize(tracks, begin=160, end=250):
     fit = np.polyfit(grid, angle, 1)
     residuals = angle - np.polyval(fit, grid)
     sst = ((angle - angle.mean())**2).sum()
+    tail = dict(near_stop_fraction=float((speed<1.).mean())) if include_slow_share else {}
     return dict(mean_speed_mps=speed.mean(), speed_sd_mps=speed.std(axis=1).mean(),
                 p05_mps=np.percentile(speed, 5), p95_mps=np.percentile(speed, 95),
                 wave_kmh=3.6*fit[0], wave_coherence=np.median(coherence),
-                wave_fit_r2=1-(residuals**2).sum()/sst if sst else 0.)
+                wave_fit_r2=1-(residuals**2).sum()/sst if sst else 0., **tail)
 
 
 def network(work, netconvert):
@@ -88,7 +89,7 @@ def network(work, netconvert):
     assert lane_lengths == [LENGTH/4]*4
 
 
-def run(work, sumo, field, model, seed, a=.73, b=1.67):
+def run(work, sumo, field, model, seed, a=.73, b=1.67, tau=1.):
     count = len(field)
     end = int(field[0][0][-1])
     x0 = np.array([x[0] % LENGTH for t,x in field])
@@ -97,7 +98,7 @@ def run(work, sumo, field, model, seed, a=.73, b=1.67):
     source = ET.parse(DATA / 'vtypes.add.xml').find(".//vType[@id='passenger1']")
     for i in range(count):
         attrs = dict(source.attrib); attrs.pop('probability')
-        attrs.update(id=f't{i}', carFollowModel=model, tau=str(1+OFFSETS[draw(f'pulse-follower-{i}', 'headway')%3]))
+        attrs.update(id=f't{i}', carFollowModel=model, tau=str(tau+OFFSETS[draw(f'pulse-follower-{i}', 'headway')%3]))
         if model == 'IDM':
             attrs.update(accel=str(a), decel=str(b), delta='4', stepping='.1')
         ET.SubElement(routes, 'vType', attrs)
