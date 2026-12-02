@@ -85,9 +85,10 @@ def encode_csv(rows):
     return result.getvalue()
 
 
-def aggregate(runs_dir, design):
+def aggregate(runs_dir, design, *, only_load=None):
     runs, time_bins = {}, defaultdict(list)
-    for directory in sorted(runs_dir.glob("load*_tau*_seed*")):
+    pattern = "load*_tau*_seed*" if only_load is None else f"load{only_load:g}_tau*_seed*"
+    for directory in sorted(runs_dir.glob(pattern)):
         info = json.loads((directory / "metadata.json").read_text())
         load, tau, seed = float(info["load"]), float(info["tau"]), int(info["seed"])
         require((info["begin"], info["peak"], info["end"]) == (START, PEAK, END) and

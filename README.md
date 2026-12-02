@@ -11,7 +11,9 @@ This experiment changes private drivers’ preferred time gaps on the full Luxem
 From the repository root with Python 3.10 or later, run the commands below. They recompute the city tables from five-minute observations and the braking metrics from matched trajectories without requiring a SUMO installation. The smoke and production designs are separate. The completed Krauß comparison comprises only seed 11 at original demand.
 
 ```sh
+python3 scripts/verify_primary.py
 python3 scripts/analyze.py --study krauss --check
+# Verify the complete demand sweep after its tables are available.
 python3 scripts/analyze.py --study idm --check
 python3 scripts/verify_pulse.py
 python3 scripts/verify_waves.py
