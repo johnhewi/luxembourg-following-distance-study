@@ -1,6 +1,6 @@
 # Model collision events and close approaches
 
-This secondary analysis was added while the 10 Hz city runs were in progress, before inspecting their safety outcomes. It uses the same 08:00–09:00 window and the preselected probe vehicles. The nominal IDM is the primary city model. The earlier Krauß runs are reported separately. No collisions, crashes, injuries or near-misses on actual city streets were observed in this study.
+This secondary analysis was added while the 10 Hz city runs were in progress, before inspecting their safety outcomes. It uses the same 08:00–09:00 window and the preselected probe vehicles. The nominal IDM is the primary city model. The earlier Krauß runs are reported separately. The simulation produces model events. Independent injury-crash and fatal-crash records are summarized separately in [the geographic and reporting audit](results/safety/README.md).
 
 **Whole-network SUMO collision counts.** Sum the per-bin increments of the simulator's collision counter across the peak hour. Divide by vehicle-km over the same hour and scale to events per million vehicle-km. Report the absolute event count, exposure and rate for each run and pooled matched-load/time-gap cell. Count SUMO-registered events using the actual simulator configuration: warning action, built-in car-following minimum-gap tolerance and default disabled junction collision checking. This endpoint depends on model geometry, interactions and detection rules.
 
