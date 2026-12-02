@@ -13,3 +13,11 @@ The workbooks are CC0 and come from the Luxembourg Administration des ponts et c
 Run `python scripts/validation/pch.py` from the repository root to retrieve the two original XLSX archives (approximately 142 MB combined) and regenerate the station and field tables. This command requires Python and the PROJ `cs2cs` command. It verifies both SHA-256 digests and checks the detector configuration against the station coordinates in each independently archived year. Run `python scripts/validation/compare_pch.py` after generating the two supplementary detector replay files. Its output checks all six lanes in every five-minute bin, reports the two-way total and compares it with each available field median.
 
 There are nine calendar dates in each annual sample. The 2016 A1 station has seven complete two-way counts, with median 6,988 vehicles and range 6,537–7,266. The 2017 A1 station has all nine counts, median 7,076 and range 5,842–7,400. The N5 station has no all-vehicle counts for the nine selected dates in 2016. In 2017 it has all nine, median 1,090 and range 1,026–1,142. We retain the missing observations. For every available date the published two-way volume equalled the sum of its two directional volumes. These daily ranges quantify observed variation, without providing a statistical acceptance threshold.
+
+| Station and field year | Field median (range), vehicles/hour | Simulation, 1.0 s (difference from median) | Simulation, 2.0 s (difference from median) |
+| --- | ---: | ---: | ---: |
+| A1 Kirchberg, 2016 | 6,988 (6,537–7,266) | 2,034 (−70.9%) | 1,461 (−79.1%) |
+| A1 Kirchberg, 2017 | 7,076 (5,842–7,400) | 2,034 (−71.3%) | 1,461 (−79.4%) |
+| N5 Helfent, 2017 | 1,090 (1,026–1,142) | 361 (−66.9%) | 357 (−67.2%) |
+
+In the original-demand baseline, both two-way hourly flows were below every matched observed day. The two field sites therefore expose a large mismatch in absolute traffic volume in this city realization. The observations alone cannot assign this discrepancy to the route demand, fleet mix, simulated congestion, or the car-following model. The measured field volumes also do not reveal what would happen if those drivers adopted a different gap. The [comparison table](../../results/validation/pch/comparison.csv) includes every station-year combination and both loop-entry and fully traversed vehicle totals.
