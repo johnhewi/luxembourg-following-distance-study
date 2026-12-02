@@ -4,7 +4,7 @@
 
 ## Abstract
 
-A driver who leaves extra room can absorb a slowdown before it reaches the next car. The extra room also reduces the number of vehicles that can occupy a moving lane. We tested these competing effects in Eclipse SUMO using a Luxembourg demand schedule with 25,510 peak-hour departures, and examined the driver model separately on an uninterrupted lane and a closed circuit. In a 22-car circuit at fixed density, increasing the target time gap from 1.0 to 1.5 s reduced the vehicle-time spent nearly stopped from 48.7% to 21.6%, with nearly identical mean circulation. A 2.0 s target eliminated near-stops in the measurement window but reduced circulation by 21%. The model produced upstream-moving jams and amplified an imposed periodic disturbance. It overstated how long real drivers spent near a stop in two recorded circuit trials. **Interim city result:** the initial Krauß model completed 22.9% fewer trips at the longer gap in one matched rush hour. The high-resolution Intelligent Driver Model (IDM) city runs and load sensitivity are in progress.
+A driver who leaves extra room can absorb a slowdown before it reaches the next car. The extra room also reduces the number of vehicles that can occupy a moving lane. We tested these competing effects in Eclipse SUMO using a Luxembourg demand schedule with 25,510 peak-hour departures, and examined the driver model separately on an uninterrupted lane and a closed circuit. In a 22-car circuit at fixed density, increasing the target time gap from 1.0 to 1.5 s reduced the vehicle-time spent nearly stopped from 48.7% to 21.6%, with nearly identical mean circulation. A 2.0 s target eliminated near-stops in the measurement window but reduced circulation by 21%. The model produced upstream-moving jams and amplified an imposed periodic disturbance. It overstated how long real drivers spent near a stop in two recorded circuit trials. <!-- city-abstract-start -->**Interim city result.** The initial Krauß model completed 22.9% fewer trips at the longer gap in one matched rush hour. The high-resolution Intelligent Driver Model (IDM) city runs and load sensitivity are in progress.<!-- city-abstract-end -->
 
 ## Two predictions
 
@@ -91,7 +91,11 @@ We measure the gap effect at 1.0× demand with three matched seeds (11, 22, 33) 
 
 The initial comparison completed 21,937, 19,331 and 16,923 trips for 1.0, 1.5 and 2.0 s respectively under the original demand and seed 11. Production fell from 201,711 through 185,362 to 165,953 vehicle-km. At 09:00, 3,337, 4,826 and 5,191 vehicles were waiting to enter. A fresh simulation using independently downloaded inputs reproduced the baseline bin and gate CSVs byte for byte. The original multiseed, heavy-load Krauß sweep was superseded after the braking-wave question arose. Only these three completed cases are included.
 
-**High-resolution results are pending.** The main 10 Hz IDM city runs are active; no partial-hour counts are used in the high-resolution city comparison.
+<!-- city-results-start -->
+
+**High-resolution results are pending.** The main 10 Hz IDM city runs are active.
+
+<!-- city-results-end -->
 
 <div class="page"></div>
 
