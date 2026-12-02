@@ -112,6 +112,16 @@ See [the external freeway replay protocol](scripts/validation/ngsim-protocol.md)
 
 To regenerate the figures, run `scripts/analyze.py`, `scripts/plot_network.py`, `scripts/plot_pulse.py`, `scripts/plot_wave.py`, and `scripts/validation/plot_ring.py` with Python. The PDF renderer uses Python-Markdown 3.5.2, WeasyPrint 61.1, pydyf 0.9.0, system Pango libraries and the Liberation Serif and DejaVu Sans fonts. Run `python scripts/render_paper.py` for the paper and add `--review` for the literature review.
 
+## Check the 10 Hz motorway observations against traffic counters
+
+Two additional full-city replays recorded the monitored merge and two independent government traffic-counting locations. Both replays matched their primary city arrivals in every five-minute interval. The 1.0 s baseline put 2,034 vehicles/h through A1 Kirchberg against an observed 2016 median of 6,988, and 361 through N5 Helfent against a 2017 median of 1,090. These absolute discrepancies limit transfer to real traffic. [Field measurements](results/validation/pch/comparison.csv) · [Motorway observations](results/highres/corridor) · [Speed map](paper/corridor-idm.png)
+
+```sh
+python scripts/idm_corridor.py --jobs 2
+python scripts/plot_corridor.py --highres
+python scripts/validation/compare_pch.py
+```
+
 ## Supplemental motorway replay
 
 The initial 0.5 s model also has a spatial audit at the prespecified motorway merge. Its two replayed cases match the citywide destination counts of the corresponding production cases. Only the three connected mainline edges around this merge contribute to the map. FCD speed observations every two seconds are pooled into ten-second by 100-metre cells across all lanes, with empty cells left blank. In the 2.0 s case a queue front moved upstream toward the merge late in the hour. A queue front can arise from downstream spillback and does not by itself establish driver-to-driver amplification. [Motorway space–time plot](paper/corridor.png)
