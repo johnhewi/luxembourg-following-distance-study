@@ -1,0 +1,38 @@
+[
+  {
+    "tau": 1,
+    "seed": 11,
+    "load": 1,
+    "sampling_seconds": 0.1,
+    "space_bin_m": 50,
+    "time_bin_s": 1,
+    "edges": [
+      "-31622#6",
+      "-31622#7-AddedOnRampEdge",
+      "-31622#7"
+    ],
+    "peak_arrivals": 11315,
+    "matched_five_min_bins": 12,
+    "occupied_bins": 114881,
+    "vehicle_samples": 1056345,
+    "archived_trajectory_rows": 85955
+  },
+  {
+    "tau": 2,
+    "seed": 11,
+    "load": 1,
+    "sampling_seconds": 0.1,
+    "space_bin_m": 50,
+    "time_bin_s": 1,
+    "edges": [
+      "-31622#6",
+      "-31622#7-AddedOnRampEdge",
+      "-31622#7"
+    ],
+    "peak_arrivals": 9638,
+    "matched_five_min_bins": 12,
+    "occupied_bins": 99250,
+    "vehicle_samples": 814248,
+    "archived_trajectory_rows": 74558
+  }
+]
